@@ -40,8 +40,19 @@ Admin (`/admin`): `node scripts/admin-password.mjs` writes a local `.env` (hash 
 
 ## Status
 
-Contracts run on a local mainnet fork; nothing in this repo is a mainnet deployment. See `LARP-AUDIT.md` for which
-claims are live, fork-only, demo or open.
+Deployed on Robinhood Chain mainnet (chain 4663), source verified on Blockscout and Sourcify (exact match):
+
+| Contract | Address |
+|---|---|
+| Lifeboat | [0xdfa06754bec6646ae46b7a2e39b7573d330ef45c](https://robinhoodchain.blockscout.com/address/0xdfa06754bec6646ae46b7a2e39b7573d330ef45c) |
+| Secp256k1Canary (NUMS) | [0x31ec56db01b2608636fc67c7c34d916f38e8ee41](https://robinhoodchain.blockscout.com/address/0x31ec56db01b2608636fc67c7c34d916f38e8ee41) |
+| Bn254Canary (NUMS) | [0x80e08e2c1df5a4c7528e628dfcccaf2738a6ff17](https://robinhoodchain.blockscout.com/address/0x80e08e2c1df5a4c7528e628dfcccaf2738a6ff17) |
+| P256Canary (NUMS) | [0xa2c16f30854195d952241d0f9d05658e014a0d7b](https://robinhoodchain.blockscout.com/address/0xa2c16f30854195d952241d0f9d05658e014a0d7b) |
+| Cover | [0x7608052bb64efaab9773bb27d9275a3d649f1e61](https://robinhoodchain.blockscout.com/address/0x7608052bb64efaab9773bb27d9275a3d649f1e61) |
+
+Deployed with `scripts/deploy-mainnet.mjs` (addresses and tx hashes in `config/mainnet.json`). The canaries start with no
+bounty; `topUp()` adds to it and cannot be withdrawn. The site's interactive demo still runs on a local mainnet fork.
+See `LARP-AUDIT.md` for which claims are live, fork-only, demo or open.
 
 ## License
 

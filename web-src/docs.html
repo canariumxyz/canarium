@@ -92,7 +92,7 @@ npm start                           # this site on :5460</pre>
           <li>No external audit yet. The contracts are tested (62 forge tests, fuzz and invariant runs) but not audited.</li>
           <li>A canary proves a break of its one point. Someone who can break a curve might stay quiet; a canary only speaks when the bounty is worth more than silence. A bigger bounty makes that more likely.</li>
           <li>Cover pays only what the pool reserved. It does not pay for losses elsewhere, and it is not a promise of any amount beyond the payout you bought.</li>
-          <li>The fork uses the real USDG contract with fork-only balances. Mainnet numbers start at launch.</li>
+          <li>The fork uses the real USDG contract with fork-only balances. The same contracts are deployed on mainnet (<a href="/status#mainnet">addresses</a>); their bounties start at 0 and grow by <code>topUp()</code>, which cannot be withdrawn.</li>
           <li>A lifeboat key has 64 signatures. When they run out, evacuate to a new lifeboat.</li>
         </ul>
       </section>

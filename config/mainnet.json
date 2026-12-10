@@ -1,0 +1,41 @@
+{
+  "network": "Robinhood Chain mainnet",
+  "chainId": 4663,
+  "rpc": "https://rpc.mainnet.chain.robinhood.com",
+  "deployer": "0x1250a4E0b0EDEd39429C25ee92821709b779bE48",
+  "usdg": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+  "p256Verifier": "0x0000000000000000000000000000000000000100",
+  "canaries": {
+    "secp256k1": {
+      "address": "0x31ec56db01b2608636fc67c7c34d916f38e8ee41",
+      "tx": "0x1ac3d43aabc680c1a6f363940d6547c0aaaece6c6c082eaece8fce44b63ad40b",
+      "block": 134721555,
+      "gasUsed": 716183
+    },
+    "bn254": {
+      "address": "0x80e08e2c1df5a4c7528e628dfcccaf2738a6ff17",
+      "tx": "0x259db69364981ba8223b13daec4f7c810b8313923b630de10461ce72759dfa63",
+      "block": 134721583,
+      "gasUsed": 835362
+    },
+    "p256": {
+      "address": "0xa2c16f30854195d952241d0f9d05658e014a0d7b",
+      "tx": "0x7b110ee0ff2444528ed42f29cac147db7f98843180281f87f2734f32ced38aaf",
+      "block": 134721609,
+      "gasUsed": 741084
+    }
+  },
+  "Lifeboat": {
+    "address": "0xdfa06754bec6646ae46b7a2e39b7573d330ef45c",
+    "tx": "0x844c6827044fa522dff581b9d959b29eca2b01fda4d93adf60fde21b925d0976",
+    "block": 134721528,
+    "gasUsed": 1392941
+  },
+  "Cover": {
+    "address": "0x7608052bb64efaab9773bb27d9275a3d649f1e61",
+    "tx": "0x61846a39b5ba0a83fb1c83db69ae336632e8fbfdcfe57132604bea39cf68fba0",
+    "block": 134721636,
+    "gasUsed": 2150115
+  },
+  "deployedAt": "2026-12-10T12:59:13.579Z"
+}

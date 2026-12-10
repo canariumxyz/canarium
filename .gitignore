@@ -5,3 +5,4 @@ data/journal.jsonl
 contracts/out/
 contracts/cache/
 *.log
+MAINNET-DEPLOYER.txt

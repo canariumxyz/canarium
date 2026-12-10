@@ -769,12 +769,15 @@ html.lenis, html.lenis body { height: auto; }
   <section class="wrap page-top has-art">
     <img class="page-art" src="/img/lifeboat.webp" width="760" height="760" alt="" aria-hidden="true">
     <h1>Status</h1>
-    <p>The local fork of Robinhood Chain this site runs on, the contracts on it, and every transaction of the fork run.</p>
+    <p>The contracts live on Robinhood Chain mainnet, the local fork this site's demo runs on, and every transaction of the fork run.</p>
+  </section>
+  <section class="wrap" style="padding-bottom:30px" id="mainnet">
+    <div class="panel"><h2>Mainnet (chain 4663)</h2><p class="muted" data-mainnet-sum style="margin-bottom:12px">loading</p><div class="tbl-wrap"><table class="tbl"><tbody data-mainnet></tbody></table></div></div>
   </section>
   <section class="wrap" style="padding-bottom:30px">
     <div class="grid2">
       <div class="panel"><h2>Fork</h2><div class="status-line" style="display:grid;gap:6px" data-fork>loading</div></div>
-      <div class="panel" id="contracts" style="min-height:560px"><h2>Contracts</h2><div class="tbl-wrap"><table class="tbl"><tbody data-contracts></tbody></table></div></div>
+      <div class="panel" id="contracts" style="min-height:560px"><h2>Contracts (fork)</h2><div class="tbl-wrap"><table class="tbl"><tbody data-contracts></tbody></table></div></div>
     </div>
   </section>
   <div class="scan-band" aria-hidden="true">
@@ -811,6 +814,6 @@ html.lenis, html.lenis body { height: auto; }
   <p class="fork-label">Claude Haiku answers from our text. 8 questions an hour.</p>
 </div>
 
-<script type="module" src="/assets/status.js?v=mxhek0hs"></script>
+<script type="module" src="/assets/status.js?v=mxhkuvek"></script>
 </body>
 </html>

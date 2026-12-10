@@ -16,6 +16,7 @@ import { createAdmin } from "./server/admin.mjs";
 import { createPlay } from "./server/play.mjs";
 import { createAsk } from "./server/ask.mjs";
 import os from "node:os";
+import { encodeFunctionData, decodeFunctionResult } from "viem";
 
 // .env (ADMIN_HASH, SESSION_SECRET) written by scripts/admin-password.mjs; never committed
 if (fs.existsSync(path.join(F.ROOT, ".env"))) {
@@ -183,6 +184,32 @@ async function handleFaucet(req, res, ip) {
   return json(res, 200, { ok: true, data: { eth: "0.05", usdg: "5000", note: "fork only: these balances exist on the local fork, not on Robinhood Chain" } });
 }
 
+// ------------------------------------------------------------------ mainnet
+// The live set on Robinhood Chain mainnet (config/mainnet.json, written by scripts/deploy-mainnet.mjs). alive/bounty are
+// read from mainnet through the read-only proxy, cached 30 s.
+const MAINNET_FILE = path.join(F.ROOT, "config", "mainnet.json");
+const EXPLORER = "https://robinhoodchain.blockscout.com";
+let mainnetCache = { at: 0, data: null };
+async function mainnet() {
+  if (!fs.existsSync(MAINNET_FILE)) return null;
+  if (Date.now() - mainnetCache.at < 30_000 && mainnetCache.data) return mainnetCache.data;
+  const m = JSON.parse(fs.readFileSync(MAINNET_FILE, "utf8"));
+  const call = async (to, fn) => {
+    const abi = F.ABI.Secp256k1Canary;
+    const r = await F.rpc("eth_call", [{ to, data: encodeFunctionData({ abi, functionName: fn }) }, "latest"], F.MAINNET_PROXY);
+    return decodeFunctionResult({ abi, functionName: fn, data: r });
+  };
+  const canaries = {};
+  for (const [k, v] of Object.entries(m.canaries)) {
+    let alive = null, bounty = null;
+    try { alive = await call(v.address, "alive"); bounty = (await call(v.address, "bounty")).toString(); } catch {}
+    canaries[k] = { ...v, alive, bountyWei: bounty };
+  }
+  const data = { chainId: m.chainId, deployer: m.deployer, deployedAt: m.deployedAt, explorer: EXPLORER, usdg: m.usdg, p256Verifier: m.p256Verifier, Lifeboat: m.Lifeboat, Cover: m.Cover, canaries };
+  mainnetCache = { at: Date.now(), data };
+  return data;
+}
+
 // ------------------------------------------------------------------ status
 async function status() {
   let fork = { ok: false };
@@ -199,6 +226,7 @@ async function status() {
       Lifeboat: dep.Lifeboat, Cover: dep.Cover, canaries: dep.canaries, usdg: dep.usdg, p256Verifier: dep.p256Verifier,
     },
     forkRun: run ? { ranAt: run.ranAt, txs: run.steps.length, refusals: run.refusals.length, totalGas: run.totalGas, death: run.death, demo: { DemoCanary: run.contracts.DemoCanary, DemoCover: run.contracts.DemoCover } } : null,
+    mainnet: await mainnet().catch(() => null),
   };
 }
 
@@ -262,6 +290,7 @@ http.createServer(async (req, res) => {
     if (p === "/rpc" && req.method === "POST") return await track(() => handleRpc(req, res));
     if (p === "/api/live") return json(res, 200, { ok: true, data: await track(() => live.get()) });
     if (p === "/api/fork-run") return json(res, 200, { ok: true, data: F.forkRun() });
+    if (p === "/api/mainnet") return json(res, 200, { ok: true, data: await track(mainnet) });
     if (p === "/api/status") return json(res, 200, { ok: true, data: await track(status) });
     if (p === "/api/abi") return json(res, 200, { ok: true, data: { abi: JSON.parse(fs.readFileSync(path.join(F.DATA, "abi.json"), "utf8")), contracts: { Lifeboat: dep.Lifeboat.address, Cover: dep.Cover.address, USDG: F.USDG, canaries: Object.fromEntries(Object.entries(dep.canaries).map(([k, v]) => [k, v.address])) } } });
     if (p === "/api/config" && req.method === "GET") return json(res, 200, { ok: true, data: admin.read() });

@@ -16,6 +16,19 @@ async function render() {
   html += `<tr><td>USDG</td><td class="mono">${c.usdg.address}</td><td class="mono muted">real token</td></tr>`;
   if (s.forkRun) html += `<tr><td>DemoCanary (fork run only)</td><td class="mono">${s.forkRun.demo.DemoCanary}</td><td class="mono muted">demo</td></tr><tr><td>Demo Cover pool</td><td class="mono">${s.forkRun.demo.DemoCover}</td><td class="mono muted">demo</td></tr>`;
   $("[data-contracts]").innerHTML = html;
+  mainnet(s.mainnet);
+}
+function mainnet(m) {
+  if (!m) { $("[data-mainnet-sum]").textContent = "Mainnet read unavailable right now."; return; }
+  const link = (a) => `<a class="mono" href="${m.explorer}/address/${a}" target="_blank" rel="noopener">${a}</a>`;
+  const tx = (h) => `<a class="mono" href="${m.explorer}/tx/${h}" target="_blank" rel="noopener" title="${h}">${fmt.short(h)}</a>`;
+  const rows = [["Cover", m.Cover], ["Lifeboat", m.Lifeboat], ...Object.entries(m.canaries).map(([k, v]) => [`Canary ${k}`, v])];
+  $("[data-mainnet-sum]").textContent = `Deployed ${m.deployedAt.slice(0, 16).replace("T", " ")} UTC by ${fmt.short(m.deployer)}. Source verified on Blockscout. Canary state is read from mainnet every 30 s.`;
+  $("[data-mainnet]").innerHTML = `<tr><th>Name</th><th>Address</th><th>Deploy tx</th><th>State</th></tr>`
+    + rows.map(([n, v]) => {
+      const st = v.alive === undefined ? "" : v.alive === null ? '<span class="muted">-</span>' : `<b class="${v.alive ? "ok-t" : "bad-t"}">${v.alive ? "alive" : "DEAD"}</b> <span class="muted">bounty ${fmt.eth(Number(v.bountyWei) / 1e18, 4)} ETH</span>`;
+      return `<tr><td>${n}</td><td>${link(v.address)}</td><td>${tx(v.tx)}</td><td>${st}</td></tr>`;
+    }).join("");
 }
 async function run() {
   const r = await api("/api/fork-run");
