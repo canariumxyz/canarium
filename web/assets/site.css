@@ -672,6 +672,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Ask Canarium */
 .ask-fab { position: fixed; right: 18px; bottom: 18px; z-index: 80; height: 44px; padding: 0 18px; border-radius: var(--r-pill); border: 1px solid var(--line3); background: rgba(12, 12, 20, .94); color: var(--ink); font: 500 14px/1 var(--display); cursor: pointer; box-shadow: 0 12px 40px rgba(2, 2, 6, .6); transition: transform 200ms var(--ease), opacity 200ms var(--ease), background-color 200ms var(--ease); }
+.ask-fab[hidden], .ask-inline[hidden] { display: none; }
 .ask-fab:active { transform: scale(.97); }
 .ask-fab.away { opacity: 0; transform: translateY(10px); pointer-events: none; }
 @media (hover: hover) and (pointer: fine) { .ask-fab:hover { background: #16161f; } }

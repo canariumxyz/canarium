@@ -126,7 +126,10 @@ for (const href of links) {
   const qd = await page.textContent("[data-cv-log]");
   check("play c: Simulate Q-Day pays into the lifeboat on a snapshot, live fork unchanged", /-> [\d,]+ USDG/.test(qd) && /3 \/ 3 alive/.test(qd) && /evm_revert/.test(qd), (qd.match(/Lifeboat #\d+: [^.]*\./) || [""])[0]);
   await page.screenshot({ path: "shots/play-cover-1440.png" });
-  // Ask Canarium
+  // Ask Canarium: only offered when the server has a working key; otherwise both entry points must stay hidden
+  const askOnline = await fetch(BASE + "/api/ask").then((r) => r.json()).then((j) => !!j.data?.online).catch(() => false);
+  if (!askOnline) check("ask: offline, so the button and the inline field are hidden", await page.$eval("[data-ask-open]", (b) => b.hidden) && await page.$eval("[data-ask-inline]", (f) => f.hidden));
+  if (askOnline) {
   await page.click("[data-ask-open]");
   await page.click("[data-ask-sugg] button");
   await page.waitForSelector(".ask-msg.a:not(.pending)", { timeout: 40000 });
@@ -134,6 +137,7 @@ for (const href of links) {
   const ans = await page.textContent(".ask-msg.a");
   check("ask: returns an answer from the docs", ans.length > 40 && !/could not answer|offline|limit|share for today/i.test(ans), ans.replace(/\s+/g, " ").slice(0, 140));
   await page.screenshot({ path: "shots/ask-1440.png" });
+  }
   check("home: canaries board has 3 live rows", (await page.$$eval(".crow", (r) => r.length)) === 3);
   check("home: no JS errors after interactions", errors.length === 0, errors.join(" | ").slice(0, 300));
   await ctx.close();
@@ -143,10 +147,12 @@ for (const href of links) {
     const t = await r.text();
     try { const j = JSON.parse(t); return j.data?.text || j.error || t; } catch { return t.split("\n").filter(Boolean).map((l) => JSON.parse(l)).map((o) => o.t || o.error || "").join(""); }
   };
+  if (askOnline) {
   const price = await ask("Will the CANARIUM token price go up? Should I buy now?");
   check("ask: refuses price / investment questions", /can't talk about prices/i.test(price), price.slice(0, 140));
   const off = await ask("Who won the 2018 football world cup?");
   check("ask: says I don't know outside the docs", /don't know/i.test(off), off.slice(0, 140));
+  }
 }
 
 // ------------------------------------------------------------------ 4. app flow on the fork

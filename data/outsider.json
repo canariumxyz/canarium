@@ -1,7 +1,7 @@
 {
- "at": "2026-12-08T23:51:45.500Z",
- "passed": 125,
- "failed": 3,
+ "at": "2026-12-10T10:19:36.128Z",
+ "passed": 128,
+ "failed": 0,
  "results": [
   {
    "name": "/ @1440 loads",
@@ -304,6 +304,16 @@
    "detail": ""
   },
   {
+   "name": "external https://www.scientificamerican.com/article/how-elliptic-curve-cryptography-works-and-why-ai-could-break-it/",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "external https://bitcoinworld.co.in/ethereum-foundation-bn254-insecure-tornado-cash/",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "link /docs#nums",
    "ok": true,
    "detail": "status 200"
@@ -501,17 +511,17 @@
   {
    "name": "play a: signing as the canary is refused by the real contract (BadProof, tx + gas)",
    "ok": true,
-   "detail": "your key, not for the canary's. Nobody holds the canary's key, so only a break of the curve can make one that passes.tx 0x1ef61a91...1dc202 gas 27,792 / block 133,460,319"
+   "detail": "your key, not for the canary's. Nobody holds the canary's key, so only a break of the curve can make one that passes.tx 0xaa47757a...ca448a gas 27,792 / block 134,632,427"
   },
   {
    "name": "play a: counter from the server log",
    "ok": true,
-   "detail": "attempts so far: 5 / canaries killed: 0"
+   "detail": "attempts so far: 2 / canaries killed: 0"
   },
   {
    "name": "play b: WOTS+ key built in the tab, registered + filled on the fork",
    "ok": true,
-   "detail": "lifeboat #13"
+   "detail": "lifeboat #15"
   },
   {
    "name": "play b: first one-time signature moves the USDG",
@@ -526,22 +536,22 @@
   {
    "name": "play c: live price from Cover.quote",
    "ok": true,
-   "detail": "3.60"
+   "detail": "3.49"
   },
   {
    "name": "play c: cover bought on the fork, receipt card",
    "ok": true,
-   "detail": "Cover #12fork demo500 USDG if the secp256k1 canary diespremium3.60 USDGterm90 days, ends 2"
+   "detail": "Cover #12fork demo500 USDG if the secp256k1 canary diespremium3.49 USDGterm90 days, ends 2"
   },
   {
    "name": "play c: Simulate Q-Day pays into the lifeboat on a snapshot, live fork unchanged",
    "ok": true,
-   "detail": "Lifeboat #13: 0 -> 500 USDG on the copy."
+   "detail": "Lifeboat #15: 0 -> 500 USDG on the copy."
   },
   {
-   "name": "ask: returns an answer from the docs",
-   "ok": false,
-   "detail": "Ask Canarium could not answer just now. The FAQ below has the basics.Is a curve broken right now?Nobody has shown it. All three canaries are"
+   "name": "ask: offline, so the button and the inline field are hidden",
+   "ok": true,
+   "detail": ""
   },
   {
    "name": "home: canaries board has 3 live rows",
@@ -554,34 +564,24 @@
    "detail": ""
   },
   {
-   "name": "ask: refuses price / investment questions",
-   "ok": false,
-   "detail": "Ask Canarium is offline right now. Here are the straight answers from the FAQ instead."
-  },
-  {
-   "name": "ask: says I don't know outside the docs",
-   "ok": false,
-   "detail": "Ask Canarium is offline right now. Here are the straight answers from the FAQ instead."
-  },
-  {
    "name": "app: fork faucet funds the browser wallet",
    "ok": true,
-   "detail": "0x4c74ace1DB8E3C5E251689e26186905C3Ac9c689 USDG 5,000.00"
+   "detail": "0x937fB8e999757A934DB09fa04C7E2cB699C7D30f USDG 5,000.00"
   },
   {
    "name": "app: new lifeboat key shows 24 words",
    "ok": true,
-   "detail": "anchor expire oblige ..."
+   "detail": "million ketchup ethics ..."
   },
   {
    "name": "app: lifeboat registered on the fork",
    "ok": true,
-   "detail": "Lifeboat #14 registered. Only the root went on chain."
+   "detail": "Lifeboat #16 registered. Only the root went on chain."
   },
   {
    "name": "app: cover bought on the fork",
    "ok": true,
-   "detail": "Cover #13 bought: 750.00 USDG of secp256k1 cover, premium 5.62 USDG. / tx 0x77daae0b47c4250ed94a9e53cb83f2b6fbf0936f40eb0d5760bddf5e064a4e75"
+   "detail": "Cover #13 bought: 750.00 USDG of secp256k1 cover, premium 5.46 USDG. / tx 0x5b0fef98eb671af8c65e3a50c89736565c8f303a51dedcd6e5cfc034b83ca2d1"
   },
   {
    "name": "app: the cover shows under Your covers",
@@ -601,12 +601,12 @@
   {
    "name": "app: fill lifeboat with USDG",
    "ok": true,
-   "detail": "300.00 USDG is now in lifeboat #14. Your ECDSA key cannot take it back out."
+   "detail": "300.00 USDG is now in lifeboat #16. Your ECDSA key cannot take it back out."
   },
   {
    "name": "app: release with a WOTS+ one-time signature",
    "ok": true,
-   "detail": "Released 120.00 USDG with one-time key 0 (signed in 12 ms, 67 hash chains + 6 path nodes). / tx 0xf15cbd84b23f5702cb76b296ea20a4ae478d427442a0378488e86370dd8edebf"
+   "detail": "Released 120.00 USDG with one-time key 0 (signed in 6 ms, 67 hash chains + 6 path nodes). / tx 0xc6ef602cf4cecb38f4225a35e14460e7d67dd6867df20ede3af0c23ceb349a4d"
   },
   {
    "name": "app: replaying the used key is refused (LeafUsed)",

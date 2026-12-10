@@ -267,6 +267,7 @@ http.createServer(async (req, res) => {
     if (p === "/api/config" && req.method === "GET") return json(res, 200, { ok: true, data: admin.read() });
     if (p === "/api/faucet" && req.method === "POST") return await track(() => handleFaucet(req, res, ip));
     if (p.startsWith("/api/play/")) return await handlePlay(req, res, url, ip);
+    if (p === "/api/ask" && req.method === "GET") return json(res, 200, { ok: true, data: { online: ask.stats().online } }, { "cache-control": "no-store" });
     if (p === "/api/ask" && req.method === "POST") return await handleAsk(req, res, ip);
     if (p === "/api/admin/session" && req.method === "GET") return json(res, 200, { ok: true, data: { loggedIn: admin.valid(req.headers.cookie), configured: admin.configured() } }, { "cache-control": "no-store" });
     if (p === "/api/admin/login" && req.method === "POST") {

@@ -104,10 +104,17 @@ export function boot() {
   askButton();
 }
 
-/** Ask Canarium: the panel's code loads on the first click (bottom-right button or the FAQ's inline field). */
-function askButton() {
+/**
+ * Ask Canarium: the panel's code loads on the first click (bottom-right button or the FAQ's inline field). Both entry
+ * points ship hidden and only appear when the server says Ask has a working key, so the site never offers a dead feature.
+ */
+async function askButton() {
   const fab = $("[data-ask-open]");
   if (!fab) return;
+  const online = await fetch("/api/ask", { cache: "no-store" }).then((r) => r.json()).then((j) => !!j.data?.online).catch(() => false);
+  if (!online) return;
+  fab.hidden = false;
+  if ($("[data-ask-inline]")) $("[data-ask-inline]").hidden = false;
   // on the homepage the button waits below the hero (the hero has its own social pill in that corner)
   const hero = $(".hero");
   if (hero) new IntersectionObserver(([e]) => fab.classList.toggle("away", e.isIntersecting && $("#ask-panel").hidden), { threshold: 0.35 }).observe(hero);
