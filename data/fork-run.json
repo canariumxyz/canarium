@@ -1,0 +1,451 @@
+{
+  "label": "fork run (simulated death)",
+  "note": "Local anvil fork of Robinhood Chain mainnet, real USDG token contract, fork-only faucet balances. The live canaries were funded and covered; the death is SIMULATED with a separate DemoCanary whose private key is public. Nothing here touched mainnet.",
+  "chainId": 4663,
+  "forkBlock": 133279240,
+  "ranAt": "2026-12-08T18:32:13.689Z",
+  "seconds": 41,
+  "contracts": {
+    "Lifeboat": "0xfb4a839df81591cdcf303fe69f61bea9160b59cc",
+    "Cover": "0x11b418649b559e470a51264ed606a86b08744338",
+    "canaries": {
+      "secp256k1": "0xd743245c9c53506b9a49b8ed86c60c4c557672fa",
+      "bn254": "0x228eac1a5b25c61cf8984e4bbb7da8f05e2cf11c",
+      "p256": "0xb81858cf664add395e50f33a2cc5d7e8d0c4b4ab"
+    },
+    "DemoCanary": "0x879bdd7cbdb56683835818b679da97d4f68e524b",
+    "DemoCover": "0xf6590261f31f705998f273714c9fd1b3e75795c9"
+  },
+  "demoKey": {
+    "address": "0xa4D6049Bd7C33255736e7D90bB39d33F77E15833",
+    "privateKeyDerivation": "keccak256(\"canarium/demo/known-key/fork-only\") (public on purpose)"
+  },
+  "actors": {
+    "sponsor": "0xe9ce19fefb51c7db751db4aeb9599a05e7030188",
+    "uw1": "0x6b5805843e451601e7b29c749ffe23a5f607ccc3",
+    "uw2": "0xa9b21ad10fe17d47bf8136dda398a977ea58a3ee",
+    "ada": "0x56446a99af3a58614eaf6655f3ab25ed91ff47c4",
+    "bo": "0x2113d56ec03a40f95041b9160e3c7c722d360b7f",
+    "cy": "0x453f757b8a7d159444e5afbaf9287e41f1183cbd",
+    "breaker": "0xce6aae327f5c48b5003ed570ba552a421e5aeef1"
+  },
+  "lifeboats": {
+    "ada": {
+      "id": 1,
+      "root": "0x612bb65fc4ace609cf2b516fd5ff212d1a2da8e99e7622fff9ee02f2ece9ba09",
+      "seedDerivation": "keccak256(\"canarium.fork.lifeboat-seed.ada\") (public, fork only)",
+      "keysUsed": 1
+    },
+    "bo": {
+      "id": 2,
+      "root": "0xfdddcd58b0edfd4277171df9b34cf7a5e5d8f7a8d2b2a57917fe81c8c98d4bda",
+      "seedDerivation": "keccak256(\"canarium.fork.lifeboat-seed.bo\") (public, fork only)",
+      "keysUsed": 1
+    },
+    "cy": {
+      "id": 3,
+      "root": "0xdbc4482d74cdb4e82dde7b36f3df31afd05c0c0aaa679a4540c5823156a5b366",
+      "seedDerivation": "keccak256(\"canarium.fork.lifeboat-seed.cy\") (public, fork only)",
+      "keysUsed": 1
+    }
+  },
+  "death": {
+    "tx": "0xf8cda1ea1b81ae2a27eed91f0d5531a27dda28e64483a10302d439bc17ee6d5c",
+    "block": 133279270,
+    "gasUsed": 106346,
+    "canary": "0x879bdd7cbdb56683835818b679da97d4f68e524b"
+  },
+  "demoPool": {
+    "assetsUsdg": 5549.019179,
+    "reservedUsdg": 0,
+    "premiumsUsdg": 49.019179,
+    "paidUsdg": 4500
+  },
+  "homes": {
+    "ada": {
+      "address": "0xc5d8d9917bccafc0f2d70ad2f9b97bda371b7d3f",
+      "usdg": 2000
+    },
+    "bo": {
+      "address": "0xf4276d852f509aafba205392e284230cd91fda04",
+      "usdg": 1500
+    },
+    "cy": {
+      "address": "0xc681f629ce17852797def43c243f203b62406994",
+      "usdg": 1000
+    }
+  },
+  "steps": [
+    {
+      "n": 1,
+      "phase": "live",
+      "title": "Fund the secp256k1 canary with 0.5 ETH",
+      "tx": "0x0f643f10666db2698cb4f860122efdd3a4ea6ab2b6b9219b3b20d02cfd4f32b0",
+      "block": 133279241,
+      "gasUsed": 25110,
+      "curve": "secp256k1",
+      "amountEth": 0.5
+    },
+    {
+      "n": 2,
+      "phase": "live",
+      "title": "Fund the bn254 canary with 0.3 ETH",
+      "tx": "0xaca086f3c55231c4263411137afd89ef0d685ecf079dac90b63bb8bdc15775d7",
+      "block": 133279242,
+      "gasUsed": 25088,
+      "curve": "bn254",
+      "amountEth": 0.3
+    },
+    {
+      "n": 3,
+      "phase": "live",
+      "title": "Fund the p256 canary with 0.2 ETH",
+      "tx": "0x12a9ad381ae1bf00f9e82c6f61402e10756e8e4e5e3ce429ea1ae58ee994c284",
+      "block": 133279243,
+      "gasUsed": 25110,
+      "curve": "p256",
+      "amountEth": 0.2
+    },
+    {
+      "n": 4,
+      "phase": "live",
+      "title": "Underwriter 1 approves USDG to Cover",
+      "tx": "0x7b2c41b4016c1bbc7ef3d15ab712162401923f756eec62e6b8c1d5bc9cd25567",
+      "block": 133279244,
+      "gasUsed": 58324
+    },
+    {
+      "n": 5,
+      "phase": "live",
+      "title": "Underwriter 2 approves USDG to Cover",
+      "tx": "0x412efd33ff703d23c3bf1fff1654f45dc2cd78192bf431a201045dab069e98a9",
+      "block": 133279245,
+      "gasUsed": 58324
+    },
+    {
+      "n": 6,
+      "phase": "live",
+      "title": "Underwriter 1 deposits 25,000 USDG into the secp256k1 pool",
+      "tx": "0xc58a9d81ce599f0e94ff091e2705b37f991c9347ff9e04f6dbd5f18694cd4fb5",
+      "block": 133279246,
+      "gasUsed": 178423,
+      "pool": "secp256k1",
+      "amountUsdg": 25000
+    },
+    {
+      "n": 7,
+      "phase": "live",
+      "title": "Underwriter 1 deposits 10,000 USDG into the bn254 pool",
+      "tx": "0x19c0251bd2998cd47c4c118fd38243517913610bfca05f5c23b7b4415077a483",
+      "block": 133279247,
+      "gasUsed": 161292,
+      "pool": "bn254",
+      "amountUsdg": 10000
+    },
+    {
+      "n": 8,
+      "phase": "live",
+      "title": "Underwriter 2 deposits 15,000 USDG into the secp256k1 pool",
+      "tx": "0x7e8c551ba74dadedb81a0b2d8266a4665394f00af81255f141a98cda1ea042ab",
+      "block": 133279248,
+      "gasUsed": 127498,
+      "pool": "secp256k1",
+      "amountUsdg": 15000
+    },
+    {
+      "n": 9,
+      "phase": "live",
+      "title": "Underwriter 2 deposits 8,000 USDG into the p256 pool",
+      "tx": "0xcbdc29fc81055249910cd136b17ba919e2c56b2dbeb9ed7d097d3e8a3e9b9a58",
+      "block": 133279249,
+      "gasUsed": 161324,
+      "pool": "p256",
+      "amountUsdg": 8000
+    },
+    {
+      "n": 10,
+      "phase": "live",
+      "title": "Buyer ada registers a lifeboat (64 WOTS+ keys, root 0x612bb65f...)",
+      "tx": "0x201f8875ddccccb1db8e44a8170902c257fdc20e4e4a2808f71ee567951f2aac",
+      "block": 133279250,
+      "gasUsed": 113358,
+      "lifeboatId": 1,
+      "root": "0x612bb65fc4ace609cf2b516fd5ff212d1a2da8e99e7622fff9ee02f2ece9ba09"
+    },
+    {
+      "n": 11,
+      "phase": "live",
+      "title": "Buyer bo registers a lifeboat (64 WOTS+ keys, root 0xfdddcd58...)",
+      "tx": "0xe075f4ce7b4949890d0f95fd0aba7039658b3ee1005d4b15e5cd811e9d00d363",
+      "block": 133279251,
+      "gasUsed": 96258,
+      "lifeboatId": 2,
+      "root": "0xfdddcd58b0edfd4277171df9b34cf7a5e5d8f7a8d2b2a57917fe81c8c98d4bda"
+    },
+    {
+      "n": 12,
+      "phase": "live",
+      "title": "Buyer cy registers a lifeboat (64 WOTS+ keys, root 0xdbc4482d...)",
+      "tx": "0xeabde81b10deb110c4d8d9f75837a70b975a7d2b8cf626a58fb893382bd08995",
+      "block": 133279252,
+      "gasUsed": 96246,
+      "lifeboatId": 3,
+      "root": "0xdbc4482d74cdb4e82dde7b36f3df31afd05c0c0aaa679a4540c5823156a5b366"
+    },
+    {
+      "n": 13,
+      "phase": "live",
+      "title": "Buyer ada approves USDG to Cover",
+      "tx": "0x43d2d8d7dc0276a409e7485de802f2a3f86557a37d1b5f2b89ee4fa54c71a340",
+      "block": 133279253,
+      "gasUsed": 58324
+    },
+    {
+      "n": 14,
+      "phase": "live",
+      "title": "Buyer bo approves USDG to Cover",
+      "tx": "0x15a1d7d05dd5d6264e7969321d5e16c921a65ce9ab250bc43a57ddd7827b3859",
+      "block": 133279254,
+      "gasUsed": 58324
+    },
+    {
+      "n": 15,
+      "phase": "live",
+      "title": "Buyer cy approves USDG to Cover",
+      "tx": "0x0cb6cf4d94459dc9ed73822a584724e5d32d2325b36135b12b52d78c50c84def",
+      "block": 133279255,
+      "gasUsed": 58324
+    },
+    {
+      "n": 16,
+      "phase": "live",
+      "title": "Buyer ada buys 5,000 USDG of secp256k1 cover for 90 days, premium 28.11 USDG",
+      "tx": "0x4ad8d2b161f0bb71716a33f7b6f036505ac5344961dcee951437efda2fea1f7a",
+      "block": 133279256,
+      "gasUsed": 243216,
+      "pool": "secp256k1",
+      "payoutUsdg": 5000,
+      "premiumUsdg": 28.10959,
+      "termDays": 90,
+      "lifeboatId": 1
+    },
+    {
+      "n": 17,
+      "phase": "live",
+      "title": "Buyer bo buys 3,000 USDG of bn254 cover for 180 days, premium 53.56 USDG",
+      "tx": "0x57f53036023d4a2923ca8e3905e95c4a8a89a519668d595c4350d56eb488adde",
+      "block": 133279257,
+      "gasUsed": 226119,
+      "pool": "bn254",
+      "payoutUsdg": 3000,
+      "premiumUsdg": 53.556165,
+      "termDays": 180,
+      "lifeboatId": 2
+    },
+    {
+      "n": 18,
+      "phase": "live",
+      "title": "Buyer cy buys 2,000 USDG of p256 cover for 30 days, premium 5.13 USDG",
+      "tx": "0xebb701cda9badac78428946f0368b052773101b94b92c1f800db4283105ccdbe",
+      "block": 133279258,
+      "gasUsed": 226035,
+      "pool": "p256",
+      "payoutUsdg": 2000,
+      "premiumUsdg": 5.128768,
+      "termDays": 30,
+      "lifeboatId": 3
+    },
+    {
+      "n": 19,
+      "phase": "demo",
+      "title": "Deploy a DemoCanary locked to a key whose private key is public (fork run only)",
+      "tx": "0x660fa1b5eb838100b5b3f15293dc01c962947264c4c94b74982196142257a328",
+      "block": 133279259,
+      "gasUsed": 721655,
+      "address": "0x879bdd7cbdb56683835818b679da97d4f68e524b"
+    },
+    {
+      "n": 20,
+      "phase": "demo",
+      "title": "Deploy a separate Cover pool for the DemoCanary",
+      "tx": "0x72eca6a5342dde279625f1b637148c1b53c1f0e43cff85c105b38112a13d87df",
+      "block": 133279260,
+      "gasUsed": 2078540,
+      "address": "0xf6590261f31f705998f273714c9fd1b3e75795c9"
+    },
+    {
+      "n": 21,
+      "phase": "demo",
+      "title": "Fund the DemoCanary with 0.1 ETH",
+      "tx": "0xd1d15cabdb274a5cc47f94eb3937ad445e7f269be665fa0e3f1631089ccaa4c8",
+      "block": 133279261,
+      "gasUsed": 25110
+    },
+    {
+      "n": 22,
+      "phase": "demo",
+      "title": "Underwriter 1 approves USDG to the demo pool",
+      "tx": "0x51ebe0eecf4a9492a2580c6c1d8d7a315981618f0b7653bacd4159f14386ef96",
+      "block": 133279262,
+      "gasUsed": 58324
+    },
+    {
+      "n": 23,
+      "phase": "demo",
+      "title": "Underwriter 1 deposits 10,000 USDG into the demo pool",
+      "tx": "0x1b112eda20e4f7381bf05ac35ffca7c4e1d4d0f984772949cfdb4f9e5a84d5c6",
+      "block": 133279263,
+      "gasUsed": 178423,
+      "amountUsdg": 10000
+    },
+    {
+      "n": 24,
+      "phase": "demo",
+      "title": "Buyer ada buys 2,000 USDG of demo cover for 90 days, premium 13.41 USDG",
+      "tx": "0xb835d13647f1d5e8aa086d7d27d11447841c3b337040814dfff2b64a8bd57fff",
+      "block": 133279265,
+      "gasUsed": 243192,
+      "payoutUsdg": 2000,
+      "premiumUsdg": 13.413699,
+      "lifeboatId": 1
+    },
+    {
+      "n": 25,
+      "phase": "demo",
+      "title": "Buyer bo buys 1,500 USDG of demo cover for 180 days, premium 30.99 USDG",
+      "tx": "0xb83a580fc121d76fcceff380de2b9eca296598e96de0ce70717b9d84ad056798",
+      "block": 133279267,
+      "gasUsed": 191950,
+      "payoutUsdg": 1500,
+      "premiumUsdg": 30.994521,
+      "lifeboatId": 2
+    },
+    {
+      "n": 26,
+      "phase": "demo",
+      "title": "Buyer cy buys 1,000 USDG of demo cover for 30 days, premium 4.61 USDG",
+      "tx": "0xba1c2cfde58a31417ddb2b318fa889f8f533dfe8101cdd4e55df8b65f2516406",
+      "block": 133279269,
+      "gasUsed": 191834,
+      "payoutUsdg": 1000,
+      "premiumUsdg": 4.610959,
+      "lifeboatId": 3
+    },
+    {
+      "n": 27,
+      "phase": "death",
+      "title": "SIMULATED BREAK: the claim verifies, the DemoCanary dies and pays its 0.1 ETH bounty to the breaker",
+      "tx": "0xf8cda1ea1b81ae2a27eed91f0d5531a27dda28e64483a10302d439bc17ee6d5c",
+      "block": 133279270,
+      "gasUsed": 106346,
+      "canary": "0x879bdd7cbdb56683835818b679da97d4f68e524b",
+      "bountyEth": 0.1
+    },
+    {
+      "n": 28,
+      "phase": "payout",
+      "title": "Cover #1 paid: 2,000 USDG into lifeboat #1 (ada)",
+      "tx": "0x1b60377ea0575a9ce838ac82b711640a0f615c7bd2734bf2be56f5e294d9e0d8",
+      "block": 133279271,
+      "gasUsed": 167137,
+      "coverId": 1,
+      "payoutUsdg": 2000,
+      "lifeboatId": 1,
+      "calledBy": "a third party (anyone may trigger)"
+    },
+    {
+      "n": 29,
+      "phase": "payout",
+      "title": "Cover #2 paid: 1,500 USDG into lifeboat #2 (bo)",
+      "tx": "0xf3d80301bcbbb33ce283be654227b0f3514516e2b213b291d3bd2ed8cec414b3",
+      "block": 133279272,
+      "gasUsed": 132937,
+      "coverId": 2,
+      "payoutUsdg": 1500,
+      "lifeboatId": 2,
+      "calledBy": "a third party (anyone may trigger)"
+    },
+    {
+      "n": 30,
+      "phase": "payout",
+      "title": "Cover #3 paid: 1,000 USDG into lifeboat #3 (cy)",
+      "tx": "0xcc35a402d06428034d663f6283aea2bea009d15ac9543c8baa54f4d41b580ce6",
+      "block": 133279273,
+      "gasUsed": 128137,
+      "coverId": 3,
+      "payoutUsdg": 1000,
+      "lifeboatId": 3,
+      "calledBy": "a third party (anyone may trigger)"
+    },
+    {
+      "n": 31,
+      "phase": "payout",
+      "title": "Lifeboat #1 (ada) releases 2,000 USDG to a new home with one-time key 0",
+      "tx": "0x7198c8ffed4d64e211b5b1b0b1dec2a6a3a44298e9ef3d58c0f303ef5b38ee77",
+      "block": 133279274,
+      "gasUsed": 252342,
+      "lifeboatId": 1,
+      "leaf": 0,
+      "amountUsdg": 2000,
+      "to": "0xc5d8d9917bccafc0f2d70ad2f9b97bda371b7d3f",
+      "signMs": 6,
+      "calldataBytes": 2500
+    },
+    {
+      "n": 32,
+      "phase": "payout",
+      "title": "Lifeboat #2 (bo) releases 1,500 USDG to a new home with one-time key 0",
+      "tx": "0xd1cb3f6bccbe31fdda11b37074ae78f8323ee8bf5f6bbff5822b8a6b70cb0d59",
+      "block": 133279275,
+      "gasUsed": 240906,
+      "lifeboatId": 2,
+      "leaf": 0,
+      "amountUsdg": 1500,
+      "to": "0xf4276d852f509aafba205392e284230cd91fda04",
+      "signMs": 7,
+      "calldataBytes": 2500
+    },
+    {
+      "n": 33,
+      "phase": "payout",
+      "title": "Lifeboat #3 (cy) evacuates every balance to a new home with one signature (key 0)",
+      "tx": "0x2f4d2125e0e2d53a8f11581c6aa5864aaec76a6dcc970704dffbd44e918193e1",
+      "block": 133279276,
+      "gasUsed": 231144,
+      "lifeboatId": 3,
+      "leaf": 0,
+      "to": "0xc681f629ce17852797def43c243f203b62406994"
+    }
+  ],
+  "refusals": [
+    {
+      "title": "Underwriter 1 tries to withdraw before the 30-day lock",
+      "error": "Locked"
+    },
+    {
+      "title": "A random key tries to claim the live secp256k1 canary",
+      "error": "BadProof"
+    },
+    {
+      "title": "A copier replays the breaker's claim signature from the mempool",
+      "error": "BadProof"
+    },
+    {
+      "title": "Anyone tries to buy new demo cover after the death",
+      "error": "CanaryDead"
+    },
+    {
+      "title": "Cover #1 claimed a second time",
+      "error": "NotActive"
+    },
+    {
+      "title": "Lifeboat ada: the same one-time key signs again",
+      "error": "LeafUsed"
+    },
+    {
+      "title": "Someone with a broken ECDSA key redirects lifeboat cy's signature to themselves",
+      "error": "BadSignature"
+    }
+  ],
+  "totalGas": 6944674
+}

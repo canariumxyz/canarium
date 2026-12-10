@@ -1,0 +1,393 @@
+{
+ "summary": {
+  "suites": 7,
+  "passed": 62,
+  "failed": 0
+ },
+ "tests": [
+  {
+   "suite": "Nums.t.sol",
+   "status": "PASS",
+   "name": "test_bn254PointIsReproducedOnChainAndIsOnTheCurve",
+   "detail": "gas: 13206"
+  },
+  {
+   "suite": "Nums.t.sol",
+   "status": "PASS",
+   "name": "test_constantsEqualTheScriptOutput",
+   "detail": "gas: 16353"
+  },
+  {
+   "suite": "Nums.t.sol",
+   "status": "PASS",
+   "name": "test_p256PointIsReproducedOnChain",
+   "detail": "gas: 9710"
+  },
+  {
+   "suite": "Nums.t.sol",
+   "status": "PASS",
+   "name": "test_secp256k1PointIsReproducedOnChain",
+   "detail": "gas: 10205"
+  },
+  {
+   "suite": "Nums.t.sol",
+   "status": "PASS",
+   "name": "test_seedChangesThePoint",
+   "detail": "gas: 14500"
+  },
+  {
+   "suite": "Gas.t.sol",
+   "status": "PASS",
+   "name": "test_gasPerAction",
+   "detail": "gas: 13329507"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "testFuzz_randomKeysCannotKillTheNumsCanary",
+   "detail": "runs: 256, μ: 65374, ~: 65351"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_aSignatureCopiedByAnotherSenderIsRefused",
+   "detail": "gas: 52009"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_aSignatureForAnotherCanaryIsRefused",
+   "detail": "gas: 795601"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_aSignatureForAnotherChainIsRefused",
+   "detail": "gas: 47417"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_afterDeathNoSecondClaimAndNoTopUp",
+   "detail": "gas: 200771"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_aliveViews",
+   "detail": "gas: 34449"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_bn254CommitThenRevealAfterTheDelay",
+   "detail": "gas: 1144668"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_bn254DoubleCommitRefused",
+   "detail": "gas: 994425"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_bn254FrontRunnerWhoCopiesKFromTheRevealIsTooLate",
+   "detail": "gas: 1196650"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_bn254NumsPointIsNotTheFakePoint",
+   "detail": "gas: 895565"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_bn254WrongKIsRefusedEvenWhenCommitted",
+   "detail": "gas: 1003438"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_bn254ZeroAndOutOfRangeKAreRefused",
+   "detail": "gas: 921087"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_claimCanPayIntoALifeboat",
+   "detail": "gas: 283414"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_demoCanaryIsMarkedDemoAndDiesToItsPublicKey",
+   "detail": "gas: 928067"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_malformedSignatureLengthsAreRefused",
+   "detail": "gas: 84408"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_needsADestination",
+   "detail": "gas: 51054"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_numsCanaryIsLockedToTheNumsAddress",
+   "detail": "gas: 16563"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_p256ClaimWithTheKnownKeyWorks",
+   "detail": "gas: 955412"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_p256CopiedSignatureIsRefused",
+   "detail": "gas: 853624"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_p256NumsCanaryRefusesARandomKey",
+   "detail": "gas: 801361"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_validClaimPaysTheWholeBountyAndEmits",
+   "detail": "gas: 167638"
+  },
+  {
+   "suite": "Canary.t.sol",
+   "status": "PASS",
+   "name": "test_wrongKeyIsRefused",
+   "detail": "gas: 47095"
+  },
+  {
+   "suite": "Cover.t.sol",
+   "status": "PASS",
+   "name": "test_aClaimableCoverCannotBeExpiredAway",
+   "detail": "gas: 696964"
+  },
+  {
+   "suite": "Cover.t.sol",
+   "status": "PASS",
+   "name": "test_aliveCanaryOrOtherCurveDeathPaysNothing",
+   "detail": "gas: 600581"
+  },
+  {
+   "suite": "Cover.t.sol",
+   "status": "PASS",
+   "name": "test_buyRefusesSlippageUnknownLifeboatAndDust",
+   "detail": "gas: 325486"
+  },
+  {
+   "suite": "Cover.t.sol",
+   "status": "PASS",
+   "name": "test_buyReservesCapacityAndRecordsThePolicy",
+   "detail": "gas: 474777"
+  },
+  {
+   "suite": "Cover.t.sol",
+   "status": "PASS",
+   "name": "test_cannotBuyMoreThanFreeCapacity",
+   "detail": "gas: 498510"
+  },
+  {
+   "suite": "Cover.t.sol",
+   "status": "PASS",
+   "name": "test_cannotBuyOrUnderwriteADeadCanary",
+   "detail": "gas: 350879"
+  },
+  {
+   "suite": "Cover.t.sol",
+   "status": "PASS",
+   "name": "test_deathAfterTheTermPaysNothingAndTheCoverExpires",
+   "detail": "gas: 694200"
+  },
+  {
+   "suite": "Cover.t.sol",
+   "status": "PASS",
+   "name": "test_deathInsideTheTermPaysEveryActiveCoverToItsLifeboat",
+   "detail": "gas: 1084926"
+  },
+  {
+   "suite": "Cover.t.sol",
+   "status": "PASS",
+   "name": "test_doubleClaimIsRefused",
+   "detail": "gas: 720818"
+  },
+  {
+   "suite": "Cover.t.sol",
+   "status": "PASS",
+   "name": "test_expiryReturnsCapacity",
+   "detail": "gas: 516139"
+  },
+  {
+   "suite": "Cover.t.sol",
+   "status": "PASS",
+   "name": "test_lateDepositorDoesNotTakeEarlierPremiums",
+   "detail": "gas: 558075"
+  },
+  {
+   "suite": "Cover.t.sol",
+   "status": "PASS",
+   "name": "test_poolCanNeverBeShortByDesign",
+   "detail": "gas: 11518950"
+  },
+  {
+   "suite": "Cover.t.sol",
+   "status": "PASS",
+   "name": "test_premiumFollowsTheWrittenFormula",
+   "detail": "gas: 210303"
+  },
+  {
+   "suite": "Cover.t.sol",
+   "status": "PASS",
+   "name": "test_premiumRisesWithUtilisationAndTerm",
+   "detail": "gas: 266356"
+  },
+  {
+   "suite": "Cover.t.sol",
+   "status": "PASS",
+   "name": "test_premiumsAreSharedProRata",
+   "detail": "gas: 754923"
+  },
+  {
+   "suite": "Cover.t.sol",
+   "status": "PASS",
+   "name": "test_underwriterLockAndFreeCapacityLimitWithdrawals",
+   "detail": "gas: 560750"
+  },
+  {
+   "suite": "Cover.t.sol",
+   "status": "PASS",
+   "name": "test_underwritersBearTheLossAfterADeath",
+   "detail": "gas: 715500"
+  },
+  {
+   "suite": "Lifeboat.t.sol",
+   "status": "PASS",
+   "name": "testFuzz_flipAnyBitOfTheAmountIsRejected",
+   "detail": "runs: 256, μ: 777962, ~: 776544"
+  },
+  {
+   "suite": "Lifeboat.t.sol",
+   "status": "PASS",
+   "name": "testFuzz_flipAnyBitOfTheDestinationIsRejected",
+   "detail": "runs: 256, μ: 779568, ~: 779553"
+  },
+  {
+   "suite": "Lifeboat.t.sol",
+   "status": "PASS",
+   "name": "testFuzz_flipAnyBitOfThePathIsRejected",
+   "detail": "runs: 256, μ: 797706, ~: 797900"
+  },
+  {
+   "suite": "Lifeboat.t.sol",
+   "status": "PASS",
+   "name": "testFuzz_flipAnyBitOfTheSignatureIsRejected",
+   "detail": "runs: 256, μ: 797653, ~: 797875"
+  },
+  {
+   "suite": "Lifeboat.t.sol",
+   "status": "PASS",
+   "name": "test_aKeyCannotSignTwice",
+   "detail": "gas: 1780155"
+  },
+  {
+   "suite": "Lifeboat.t.sol",
+   "status": "PASS",
+   "name": "test_allSixtyFourKeysWorkOnce",
+   "detail": "gas: 854144308"
+  },
+  {
+   "suite": "Lifeboat.t.sol",
+   "status": "PASS",
+   "name": "test_anotherLeafsSignatureAndBadLeafIndexAreRefused",
+   "detail": "gas: 924757"
+  },
+  {
+   "suite": "Lifeboat.t.sol",
+   "status": "PASS",
+   "name": "test_cannotReleaseMoreThanTheBalance",
+   "detail": "gas: 828890"
+  },
+  {
+   "suite": "Lifeboat.t.sol",
+   "status": "PASS",
+   "name": "test_checksumAttackFails",
+   "detail": "gas: 823134"
+  },
+  {
+   "suite": "Lifeboat.t.sol",
+   "status": "PASS",
+   "name": "test_evacuateMovesEveryListedBalanceInOneSignature",
+   "detail": "gas: 1740134"
+  },
+  {
+   "suite": "Lifeboat.t.sol",
+   "status": "PASS",
+   "name": "test_registerAndDepositGuards",
+   "detail": "gas: 129715"
+  },
+  {
+   "suite": "Lifeboat.t.sol",
+   "status": "PASS",
+   "name": "test_releaseWithAOneTimeSignature",
+   "detail": "gas: 896399"
+  },
+  {
+   "suite": "Lifeboat.t.sol",
+   "status": "PASS",
+   "name": "test_signatureBindsDestinationAmountTokenAndBoat",
+   "detail": "gas: 1738320"
+  },
+  {
+   "suite": "Lifeboat.t.sol",
+   "status": "PASS",
+   "name": "test_theRegistrantHasNoPower",
+   "detail": "gas: 474386"
+  },
+  {
+   "suite": "Lifeboat.t.sol",
+   "status": "PASS",
+   "name": "test_wotsSignAndVerifyRoundTrip",
+   "detail": "gas: 1253486"
+  },
+  {
+   "suite": "Invariant.t.sol",
+   "status": "PASS",
+   "name": "invariant_poolAssetsCoverReservedPayouts",
+   "detail": ""
+  },
+  {
+   "suite": "Invariant.t.sol",
+   "status": "PASS",
+   "name": "invariant_reservedEqualsActivePayouts",
+   "detail": ""
+  },
+  {
+   "suite": "Invariant.t.sol",
+   "status": "PASS",
+   "name": "invariant_tokenBalanceCoversBooks",
+   "detail": ""
+  },
+  {
+   "suite": "CrossSdk.t.sol",
+   "status": "PASS",
+   "name": "test_sdkKeysAndSignaturesWorkOnChain",
+   "detail": "gas: 375071874"
+  }
+ ]
+}

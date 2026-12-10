@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#head title="Canarium app (fork): cover, underwrite, lifeboat" desc="Buy cover, underwrite a pool and make a lifeboat key on a local fork of Robinhood Chain." page="app"-->
+</head>
+<body data-page="app">
+<!--#nav-->
+<main id="main" class="app">
+  <nav class="rail-nav" aria-label="App sections">
+    <span class="grp">// A COVER</span>
+    <a href="#buy" data-rail="buy"><span>01</span>Buy cover</a>
+    <a href="#underwrite" data-rail="underwrite"><span>02</span>Underwrite</a>
+    <span class="grp">// B LIFEBOAT</span>
+    <a href="#lifeboat" data-rail="lifeboat"><span>03</span>Make a lifeboat</a>
+    <a href="#release" data-rail="release"><span>04</span>Fill and release</a>
+    <span class="grp">// C PROOF</span>
+    <a href="/status"><span>05</span>Fork status</a>
+  </nav>
+
+  <div class="desk">
+    <div class="app-head">
+      <img class="app-art" src="/img/lifeboat.webp" width="760" height="760" alt="" aria-hidden="true" loading="lazy">
+      <h1 style="font-size:clamp(32px,3.4vw,48px);line-height:1.02;letter-spacing:-.02em">Cover, pools and lifeboats</h1>
+      <p class="banner-fork"><b>FORK</b> Everything here runs on a local fork of Robinhood Chain (chain 4663) with the real USDG contract. Balances come from a fork-only faucet and are worth nothing. Nothing touches mainnet.</p>
+    </div>
+
+    <section class="panel" id="buy" aria-labelledby="buy-h">
+      <h2 id="buy-h">01 Buy cover</h2>
+      <p class="muted">Pick a curve, a term and a payout. If that canary dies inside the term, the payout goes into your lifeboat.</p>
+      <div class="grid2">
+        <div class="field"><span class="lab">Curve</span><div class="seg" data-buy-curve role="group" aria-label="Curve"></div></div>
+        <div class="field"><span class="lab">Term</span><div class="seg" data-buy-term role="group" aria-label="Term"><button type="button" data-v="0" aria-pressed="false">30 d</button><button type="button" data-v="1" aria-pressed="true">90 d</button><button type="button" data-v="2" aria-pressed="false">180 d</button></div></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="buy-pay">Payout (USDG)</label><input id="buy-pay" type="number" min="1" step="1" value="500" inputmode="decimal" data-buy-pay><span class="help" data-buy-free>free in pool: -</span></div>
+        <div class="field"><label for="buy-boat">Pays into lifeboat</label><select id="buy-boat" data-buy-boat><option value="">make a lifeboat first (03)</option></select><span class="help">A cover can only pay into a registered lifeboat.</span></div>
+      </div>
+      <div class="quote-out" style="border:0;padding:0">
+        <div class="kv"><span class="k">Premium (on-chain quote)</span><span class="v mono" data-buy-quote>-</span><span class="s" data-buy-rate></span></div>
+        <div class="kv"><span class="k">Ends</span><span class="v mono" style="font-size:20px" data-buy-end>-</span><span class="s">UTC, fork clock</span></div>
+      </div>
+      <button class="pill pill-white pill-lg" type="button" data-buy-go style="width:fit-content">Buy cover on the fork</button>
+      <div class="msg" data-buy-msg aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="underwrite" aria-labelledby="uw-h">
+      <h2 id="uw-h">02 Underwrite a pool</h2>
+      <p class="muted">Deposit USDG into one curve's pool and earn its premiums. Locked 30 days; then you can take out what nobody was promised.</p>
+      <div class="grid2">
+        <div class="field"><span class="lab">Pool</span><div class="seg" data-uw-curve role="group" aria-label="Pool"></div></div>
+        <div class="field"><label for="uw-amt">Amount (USDG)</label><input id="uw-amt" type="number" min="1" step="1" value="1000" inputmode="decimal" data-uw-amt></div>
+      </div>
+      <div class="quote-out" style="border:0;padding:0">
+        <div class="kv"><span class="k">Your position</span><span class="v mono" style="font-size:22px" data-uw-pos>-</span><span class="s" data-uw-unlock></span></div>
+        <div class="kv"><span class="k">Pool</span><span class="v mono" style="font-size:22px" data-uw-pool>-</span><span class="s">USDG held / promised</span></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="pill pill-white pill-lg" type="button" data-uw-go>Deposit on the fork</button>
+        <button class="pill pill-lg" type="button" data-uw-out>Withdraw all</button>
+      </div>
+      <div class="msg" data-uw-msg aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="lifeboat" aria-labelledby="lb-h">
+      <h2 id="lb-h">03 Make a lifeboat</h2>
+      <p class="muted">Your browser makes a 32-byte seed, shows it as 24 words, and derives 64 one-time WOTS+ keys. Only the Merkle root goes on chain. The seed stays in this tab (session storage) and is gone when you close it.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="pill pill-white pill-lg" type="button" data-lb-new>New lifeboat key</button>
+        <button class="pill pill-lg" type="button" data-lb-restore-open>I have 24 words</button>
+      </div>
+      <div class="field" data-lb-restore hidden><label for="lb-words">24 words</label><textarea id="lb-words" rows="3" data-lb-words autocomplete="off" spellcheck="false"></textarea><button class="pill" type="button" data-lb-restore-go style="width:fit-content">Load key</button></div>
+      <div class="progress" aria-hidden="true"><i data-lb-prog></i></div>
+      <div class="words" data-lb-show hidden></div>
+      <p class="mono muted" style="font-size:13px" data-lb-root></p>
+      <button class="pill pill-white pill-lg" type="button" data-lb-reg disabled style="width:fit-content">Register on the fork</button>
+      <div class="msg" data-lb-msg aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="release" aria-labelledby="rel-h">
+      <h2 id="rel-h">04 Fill and release</h2>
+      <p class="muted">Cover payouts land here if a canary dies. You can also fill a lifeboat yourself (an evacuation). Releasing needs a one-time hash signature over token, amount and destination; each key signs once.</p>
+      <div class="status-line"><span>lifeboat <b data-rel-id>-</b></span><span>USDG <b data-rel-usdg>-</b></span><span>keys used <b data-rel-used>-</b> / 64</span></div>
+      <div class="grid2">
+        <div class="field"><label for="fill-amt">Fill with USDG</label><input id="fill-amt" type="number" min="1" value="250" data-fill-amt><button class="pill" type="button" data-fill-go style="width:fit-content">Deposit into lifeboat</button></div>
+        <div class="field"><label for="rel-amt">Release USDG to</label><input id="rel-amt" type="number" min="1" value="100" data-rel-amt><input type="text" data-rel-to aria-label="Destination address" placeholder="0x destination"><button class="pill pill-white" type="button" data-rel-go style="width:fit-content">Sign with the next key and release</button></div>
+      </div>
+      <button class="pill" type="button" data-rel-reuse style="width:fit-content">Try to reuse the last key</button>
+      <div class="msg" data-rel-msg aria-live="polite"></div>
+    </section>
+  </div>
+
+  <aside class="ctx" aria-label="Fork wallet and your items">
+    <div class="panel wallet">
+      <h3 style="font-size:18px">Fork wallet</h3>
+      <p class="addr" data-w-addr>-</p>
+      <div class="status-line"><span>ETH <b data-w-eth>-</b></span><span>USDG <b data-w-usdg>-</b></span></div>
+      <button class="pill pill-white" type="button" data-w-faucet>Get fork ETH + USDG</button>
+      <p class="muted" style="font-size:13px">A throwaway key made in this browser for the fork only. It signs your fork transactions; it is kept in local storage.</p>
+      <button class="pill" type="button" data-w-reset style="width:fit-content">New fork wallet</button>
+    </div>
+    <div class="panel">
+      <h3 style="font-size:18px">Your covers</h3>
+      <div class="mypol" data-my-covers><p class="muted" style="font-size:14px">None yet. Buy one in 01.</p></div>
+    </div>
+    <div class="panel">
+      <h3 style="font-size:18px">Fork</h3>
+      <div class="status-line" style="display:grid;gap:4px"><span>chain <b>4663</b> (local fork)</span><span>block <b data-f-block>-</b></span><span>Cover <b class="mono" data-f-cover>-</b></span><span>Lifeboat <b class="mono" data-f-lb>-</b></span></div>
+    </div>
+  </aside>
+</main>
+<!--#foot-->
+<script type="module" src="/assets/app.js?v={{v}}"></script>
+</body>
+</html>

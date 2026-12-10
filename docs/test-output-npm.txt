@@ -1,0 +1,12 @@
+✔ 24 words round-trip, and one wrong word is caught (2.0461ms)
+✔ a boat has 64 leaves and a root; same seed, same root; other chain, other root (3215.7028ms)
+✔ a signature walks back to its leaf and the path proves the root; a flipped bit does not (1534.5042ms)
+✔ releaseDigest and evacuateDigest equal the contract's own (fork, skipped if the site is down) (439.527ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5351.2534

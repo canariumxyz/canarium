@@ -1,0 +1,57 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050507;display:grid;grid-template-columns:repeat(3,340px);gap:24px;padding:24px;font:12px 'JetBrains Mono',monospace;color:#8A8D99}
+.c{display:flex;flex-direction:column;align-items:center;gap:10px}
+svg.big{width:320px;height:320px;background:#050507}
+.row{grid-column:1/-1;display:flex;gap:28px;align-items:center}
+.row svg{background:#050507}
+.lock{display:flex;align-items:center;gap:18px;padding:22px 30px;border:1px solid #15151c}
+.word{font:500 40px 'Space Grotesk',sans-serif;letter-spacing:.14em;color:#ECEDF2}
+.word b{font-weight:500;display:inline-block;transform:translateX(3px);clip-path:inset(0 0 0 0)}
+</style></head><body>
+<svg style="position:absolute;width:0;height:0"><defs>
+  <path id="bird" d="M52 31 C52 20 70 17 75 28 L86 32 L75 36 C75 50 69 61 57 68 L22 88 L28 77 C22 72 24 61 32 54 C39 48 50 45 52 31 Z"/>
+  <clipPath id="bc"><use href="#bird" transform="translate(50 52) scale(.84) translate(-52 -52)"/></clipPath>
+  <pattern id="fine" width="4" height="1.6" patternUnits="userSpaceOnUse"><rect width="4" height="0.62" fill="#fff"/></pattern>
+  <linearGradient id="glass" x1="0.2" y1="0" x2="0.8" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#C9CEE0"/><stop offset=".75" stop-color="#7d78c9"/><stop offset="1" stop-color="#3a3478"/>
+  </linearGradient>
+  <mask id="lm"><rect width="100" height="100" fill="url(#fine)"/></mask>
+  <symbol id="mark" viewBox="0 0 100 100">
+    <!-- corner registration marks -->
+    <g stroke="#ECEDF2" stroke-width=".5" fill="none" opacity=".7">
+      <path d="M10 18V10H18M82 10H90V18M90 82V90H82M18 90H10V82"/>
+    </g>
+    <!-- bird: fine scan lines with glass gradient -->
+    <g clip-path="url(#bc)"><rect width="100" height="100" fill="url(#glass)" mask="url(#lm)"/></g>
+    <!-- displaced slice -->
+    <g clip-path="url(#bc)"><rect x="0" y="50" width="100" height="9" fill="#050507"/></g>
+    <g transform="translate(8 0)"><g clip-path="url(#bc)"><rect x="-8" y="50.4" width="100" height="8.6" fill="url(#glass)" mask="url(#lm)"/></g></g>
+    <rect x="77.6" y="50.4" width="1" height="8.2" fill="#1F3BFF"/>
+    <!-- eye -->
+    <circle cx="62.4" cy="32.6" r="2.3" fill="#1F3BFF"/>
+  </symbol>
+  <symbol id="markTile" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="#050507"/>
+    <radialGradient id="glow" cx=".2" cy=".95" r=".8"><stop offset="0" stop-color="#5B4BD6" stop-opacity=".55"/><stop offset="1" stop-color="#5B4BD6" stop-opacity="0"/></radialGradient>
+    <rect width="100" height="100" fill="url(#glow)"/>
+    <use href="#mark"/>
+  </symbol>
+</defs></svg>
+
+<div class="c"><svg class="big" viewBox="0 0 100 100"><use href="#mark"/></svg><div>A1 · mark</div></div>
+<div class="c"><svg class="big" viewBox="0 0 100 100"><use href="#markTile"/></svg><div>A2 · pfp / token tile (violet glow)</div></div>
+<div class="c"><svg class="big" viewBox="0 0 100 100" style="background:#ECEDF2">
+  <g stroke="#050507" stroke-width=".5" fill="none" opacity=".7"><path d="M10 18V10H18M82 10H90V18M90 82V90H82M18 90H10V82"/></g>
+  <g clip-path="url(#bc)"><rect width="100" height="100" fill="#050507" mask="url(#lm)"/></g>
+  <circle cx="62.4" cy="32.6" r="2.3" fill="#1F3BFF"/></svg><div>A3 · light version</div></div>
+
+<div class="row">
+  <div class="lock"><svg width="64" height="64" viewBox="0 0 100 100"><use href="#mark"/></svg><span class="word">CANAR<b>I</b>UM</span></div>
+  <svg width="48" height="48" viewBox="0 0 100 100"><use href="#markTile"/></svg>
+  <svg width="32" height="32" viewBox="0 0 100 100"><use href="#markTile"/></svg>
+  <svg width="16" height="16" viewBox="0 0 100 100"><use href="#markTile"/></svg>
+</div>
+</body></html>

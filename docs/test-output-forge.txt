@@ -1,0 +1,140 @@
+No files changed, compilation skipped
+
+Ran 5 tests for test/Nums.t.sol:NumsTest
+[PASS] test_bn254PointIsReproducedOnChainAndIsOnTheCurve() (gas: 13206)
+[PASS] test_constantsEqualTheScriptOutput() (gas: 16353)
+[PASS] test_p256PointIsReproducedOnChain() (gas: 9710)
+[PASS] test_secp256k1PointIsReproducedOnChain() (gas: 10205)
+[PASS] test_seedChangesThePoint() (gas: 14500)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 6.21ms (9.78ms CPU time)
+
+Ran 1 test for test/Gas.t.sol:GasTest
+[PASS] test_gasPerAction() (gas: 13329507)
+Logs:
+  GAS lifeboat.register 136217
+  GAS lifeboat.deposit (USDG) 93060
+  GAS lifeboat.depositETH 62108
+  GAS lifeboat.release (WOTS+ verify) 239683
+  GAS lifeboat.evacuate (2 tokens) 291676
+  GAS cover.deposit (first) 166795
+  GAS cover.deposit 115870
+  GAS cover.buy 256102
+  GAS cover.expire 49064
+  GAS cover.withdraw 71564
+  GAS canary.topUp 36950
+  GAS canary.claim secp256k1 (into lifeboat) 146444
+  GAS cover.claim (payout into lifeboat) 160559
+  GAS canary.commit bn254 50750
+  GAS canary.reveal bn254 (ecMul) 116171
+  GAS canary.claim p256 (0x100) 115951
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 19.42ms (15.05ms CPU time)
+
+Ran 22 tests for test/Canary.t.sol:CanaryTest
+[PASS] testFuzz_randomKeysCannotKillTheNumsCanary(uint256) (runs: 256, μ: 65374, ~: 65351)
+Logs:
+
+[PASS] test_aSignatureCopiedByAnotherSenderIsRefused() (gas: 52009)
+[PASS] test_aSignatureForAnotherCanaryIsRefused() (gas: 795601)
+[PASS] test_aSignatureForAnotherChainIsRefused() (gas: 47417)
+[PASS] test_afterDeathNoSecondClaimAndNoTopUp() (gas: 200771)
+[PASS] test_aliveViews() (gas: 34449)
+[PASS] test_bn254CommitThenRevealAfterTheDelay() (gas: 1144668)
+[PASS] test_bn254DoubleCommitRefused() (gas: 994425)
+[PASS] test_bn254FrontRunnerWhoCopiesKFromTheRevealIsTooLate() (gas: 1196650)
+[PASS] test_bn254NumsPointIsNotTheFakePoint() (gas: 895565)
+[PASS] test_bn254WrongKIsRefusedEvenWhenCommitted() (gas: 1003438)
+[PASS] test_bn254ZeroAndOutOfRangeKAreRefused() (gas: 921087)
+[PASS] test_claimCanPayIntoALifeboat() (gas: 283414)
+[PASS] test_demoCanaryIsMarkedDemoAndDiesToItsPublicKey() (gas: 928067)
+[PASS] test_malformedSignatureLengthsAreRefused() (gas: 84408)
+[PASS] test_needsADestination() (gas: 51054)
+[PASS] test_numsCanaryIsLockedToTheNumsAddress() (gas: 16563)
+[PASS] test_p256ClaimWithTheKnownKeyWorks() (gas: 955412)
+[PASS] test_p256CopiedSignatureIsRefused() (gas: 853624)
+[PASS] test_p256NumsCanaryRefusesARandomKey() (gas: 801361)
+[PASS] test_validClaimPaysTheWholeBountyAndEmits() (gas: 167638)
+[PASS] test_wrongKeyIsRefused() (gas: 47095)
+Suite result: ok. 22 passed; 0 failed; 0 skipped; finished in 237.83ms (251.32ms CPU time)
+
+Ran 17 tests for test/Cover.t.sol:CoverTest
+[PASS] test_aClaimableCoverCannotBeExpiredAway() (gas: 696964)
+[PASS] test_aliveCanaryOrOtherCurveDeathPaysNothing() (gas: 600581)
+[PASS] test_buyRefusesSlippageUnknownLifeboatAndDust() (gas: 325486)
+[PASS] test_buyReservesCapacityAndRecordsThePolicy() (gas: 474777)
+[PASS] test_cannotBuyMoreThanFreeCapacity() (gas: 498510)
+[PASS] test_cannotBuyOrUnderwriteADeadCanary() (gas: 350879)
+[PASS] test_deathAfterTheTermPaysNothingAndTheCoverExpires() (gas: 694200)
+[PASS] test_deathInsideTheTermPaysEveryActiveCoverToItsLifeboat() (gas: 1084926)
+[PASS] test_doubleClaimIsRefused() (gas: 720818)
+[PASS] test_expiryReturnsCapacity() (gas: 516139)
+[PASS] test_lateDepositorDoesNotTakeEarlierPremiums() (gas: 558075)
+[PASS] test_poolCanNeverBeShortByDesign() (gas: 11518950)
+[PASS] test_premiumFollowsTheWrittenFormula() (gas: 210303)
+[PASS] test_premiumRisesWithUtilisationAndTerm() (gas: 266356)
+[PASS] test_premiumsAreSharedProRata() (gas: 754923)
+[PASS] test_underwriterLockAndFreeCapacityLimitWithdrawals() (gas: 560750)
+[PASS] test_underwritersBearTheLossAfterADeath() (gas: 715500)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 296.64ms (48.54ms CPU time)
+
+Ran 15 tests for test/Lifeboat.t.sol:LifeboatTest
+[PASS] testFuzz_flipAnyBitOfTheAmountIsRejected(uint256) (runs: 256, μ: 777962, ~: 776544)
+Logs:
+
+[PASS] testFuzz_flipAnyBitOfTheDestinationIsRejected(uint256) (runs: 256, μ: 779568, ~: 779553)
+Logs:
+
+[PASS] testFuzz_flipAnyBitOfThePathIsRejected(uint256,uint256) (runs: 256, μ: 797706, ~: 797900)
+Logs:
+
+[PASS] testFuzz_flipAnyBitOfTheSignatureIsRejected(uint256,uint256) (runs: 256, μ: 797653, ~: 797875)
+Logs:
+
+[PASS] test_aKeyCannotSignTwice() (gas: 1780155)
+[PASS] test_allSixtyFourKeysWorkOnce() (gas: 854144308)
+[PASS] test_anotherLeafsSignatureAndBadLeafIndexAreRefused() (gas: 924757)
+[PASS] test_cannotReleaseMoreThanTheBalance() (gas: 828890)
+[PASS] test_checksumAttackFails() (gas: 823134)
+[PASS] test_evacuateMovesEveryListedBalanceInOneSignature() (gas: 1740134)
+[PASS] test_registerAndDepositGuards() (gas: 129715)
+[PASS] test_releaseWithAOneTimeSignature() (gas: 896399)
+[PASS] test_signatureBindsDestinationAmountTokenAndBoat() (gas: 1738320)
+[PASS] test_theRegistrantHasNoPower() (gas: 474386)
+[PASS] test_wotsSignAndVerifyRoundTrip() (gas: 1253486)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 306.13ms (1.34s CPU time)
+
+Ran 1 test for test/Invariant.t.sol:InvariantTest
+[PASS]
+InvariantTest invariants:
+[PASS] invariant_poolAssetsCoverReservedPayouts
+[PASS] invariant_reservedEqualsActivePayouts
+[PASS] invariant_tokenBalanceCoversBooks
+ InvariantTest invariants (runs: 64, calls: 2048, reverts: 1)
+
+╭--------------+----------+-------+---------+----------╮
+| Contract     | Selector | Calls | Reverts | Discards |
++======================================================+
+| CoverHandler | buy      | 277   | 0       | 0        |
+|--------------+----------+-------+---------+----------|
+| CoverHandler | claim    | 326   | 0       | 0        |
+|--------------+----------+-------+---------+----------|
+| CoverHandler | deposit  | 284   | 1       | 0        |
+|--------------+----------+-------+---------+----------|
+| CoverHandler | die      | 272   | 0       | 0        |
+|--------------+----------+-------+---------+----------|
+| CoverHandler | expire   | 296   | 0       | 0        |
+|--------------+----------+-------+---------+----------|
+| CoverHandler | warp     | 310   | 0       | 0        |
+|--------------+----------+-------+---------+----------|
+| CoverHandler | withdraw | 283   | 0       | 0        |
+╰--------------+----------+-------+---------+----------╯
+
+Logs:
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 408.18ms (396.42ms CPU time)
+
+Ran 1 test for test/CrossSdk.t.sol:CrossSdkTest
+[PASS] test_sdkKeysAndSignaturesWorkOnChain() (gas: 375071874)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.52s (2.51s CPU time)
+
+Ran 7 test suites in 2.52s (3.79s CPU time): 62 tests passed, 0 failed, 0 skipped (62 total tests)

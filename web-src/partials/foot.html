@@ -1,0 +1,19 @@
+<footer class="foot">
+  <div class="foot-mark" aria-hidden="true">CANARIUM</div>
+  <div class="foot-row">
+    <p class="foot-line">Canaries for every curve. Cover in USDG. Lifeboat keys made of hashes.<br><span class="muted">Contracts run on a local fork of Robinhood Chain until launch. No external audit yet.</span></p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/canaries">Canaries</a><a href="/app">App (fork)</a><a href="/docs">Docs</a><a href="/security">Security</a><a href="/status">Status</a>
+      <a href="{{x_url}}" data-link-x rel="noopener" target="_blank">X</a><a href="{{gh_url}}" data-link-gh rel="noopener" target="_blank">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<button class="ask-fab" type="button" data-ask-open aria-haspopup="dialog" aria-controls="ask-panel" aria-expanded="false">Ask Canarium</button>
+<div class="ask-panel" id="ask-panel" role="dialog" aria-modal="false" aria-labelledby="ask-h" hidden data-lenis-prevent>
+  <div class="ask-top"><h2 id="ask-h">Ask Canarium</h2><button type="button" class="icon-btn" data-ask-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+  <p class="ask-note">Answers come only from our docs, the FAQ and the claim audit. No price talk, no advice.</p>
+  <div class="ask-sugg" data-ask-sugg><button type="button">What is this?</button><button type="button">Is Bitcoin broken?</button><button type="button">How does cover pay?</button><button type="button">What is a lifeboat?</button></div>
+  <div class="ask-log" data-ask-log aria-live="polite"></div>
+  <form class="ask-form" data-ask-form><label class="vh" for="ask-q">Your question</label><textarea id="ask-q" name="q" maxlength="600" rows="2" placeholder="Ask about canaries, cover or lifeboats"></textarea><div class="ask-row2"><span class="mono" data-ask-count>0 / 600</span><button class="pill pill-white" type="submit">Ask</button></div></form>
+  <p class="fork-label">Claude Haiku answers from our text. 8 questions an hour.</p>
+</div>

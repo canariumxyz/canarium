@@ -1,0 +1,69 @@
+{
+  "codename": "canarium",
+  "name": "Canarium",
+  "ticker": "CANARIUM",
+  "domain": "canarium.xyz",
+  "url": "https://canarium.xyz",
+  "x_handle": "@canariumxyz",
+  "github": "github.com/canariumxyz/canarium",
+  "ca": "",
+  "ca_label": "CA at launch",
+  "chain": {
+    "name": "Robinhood Chain",
+    "id": 4663
+  },
+  "ports": {
+    "web": 5460,
+    "anvil": 8690,
+    "rpc_proxy": 8691
+  },
+  "tagline": "Be out before the quantum rush.",
+  "one_liner": "Canaries for every curve, cover that pays the moment one dies, and a lifeboat key no quantum computer can forge.",
+  "story": "When elliptic curves break, everyone rushes for the exit at once. Canarium puts a bounty on each curve that only a real break can claim. The moment a canary dies, cover pays out and lifeboats move funds to hash-based keys. Math decides, not us.",
+  "narrative_hook": "AI labs say they found a crack in elliptic curves. Nobody can prove it either way. A canary can.",
+  "rush_lines": [
+    "Q-Day is a rush. Be early.",
+    "Cover is cheapest before the rush.",
+    "The exit is open now. It will not be quiet later."
+  ],
+  "products": {
+    "canary": "A bounty locked to a nothing-up-my-sleeve public key on one curve. Nobody holds its private key. Only a real break of that curve can claim it, so a claim is on-chain proof the curve is broken.",
+    "cover": "Buy cover in USDG for a curve and a term. Underwriters deposit USDG and earn the premiums while the canary lives. If the canary is claimed inside the term, cover pays out automatically.",
+    "lifeboat": "Register a hash-based (WOTS+) recovery key. Payouts and evacuations go to it and are claimed with a one-time hash signature, so a broken curve cannot steal them."
+  },
+  "curves": [
+    {
+      "id": "secp256k1",
+      "label": "secp256k1",
+      "used_by": "Bitcoin, Ethereum, Robinhood Chain accounts",
+      "claim": "ecrecover signature from the NUMS point address, bound to the claimer"
+    },
+    {
+      "id": "bn254",
+      "label": "BN254",
+      "used_by": "ZK provers, privacy pools",
+      "claim": "scalar k with k*G == NUMS point, checked with the ecMul precompile"
+    },
+    {
+      "id": "p256",
+      "label": "P-256",
+      "used_by": "passkeys, phones, secure enclaves",
+      "claim": "only if the chain has the P-256 verify precompile; otherwise listed as next"
+    }
+  ],
+  "token_role": "Tax buys the bounty bigger. The bigger the bounty, the louder the alarm.",
+  "holder_perk": "Holders get a premium discount on cover, announced at launch, off until then.",
+  "colors": {
+    "bg": "#050507",
+    "ink": "#ECEDF2",
+    "muted": "#8A8D99",
+    "glass": "#C9CEE0",
+    "violet": "#5B4BD6",
+    "indigo_glow": "#2A2370",
+    "signal": "#1F3BFF"
+  },
+  "fonts": {
+    "display": "a grotesk with tight caps, e.g. Neue Montreal-like (pick a free one, not Inter)",
+    "mono": "Geist Mono or JetBrains Mono for node labels and numbers"
+  }
+}

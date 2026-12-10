@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!--#head title="Admin" desc="Launch settings." page="admin"-->
+</head>
+<body data-page="admin">
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="admin-box">
+  <h1 style="font-size:36px">Launch settings</h1>
+  <form class="panel" data-login hidden>
+    <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    <button class="pill pill-white" type="submit" style="width:fit-content">Log in</button>
+    <p class="msg" data-login-msg></p>
+  </form>
+  <form class="panel" data-cfg hidden>
+    <div class="field"><label for="ca">Contract address (CA)</label><input id="ca" type="text" name="ca" placeholder="0x..." autocomplete="off"></div>
+    <div class="field"><label for="buyUrl">Buy URL</label><input id="buyUrl" type="text" name="buyUrl" placeholder="https://..."></div>
+    <div class="field"><label for="chart">Chart URL</label><input id="chart" type="text" name="chart" placeholder="https://..."></div>
+    <div class="field"><label for="x">X</label><input id="x" type="text" name="x"></div>
+    <div class="field"><label for="github">GitHub</label><input id="github" type="text" name="github"></div>
+    <label class="check"><input type="checkbox" name="buyLive"> Buy button live</label>
+    <label class="check"><input type="checkbox" name="holderPerk"> Holder perk announced</label>
+    <div style="display:flex;gap:10px"><button class="pill pill-white" type="submit">Save</button><button class="pill" type="button" data-logout>Log out</button></div>
+    <p class="msg" data-cfg-msg aria-live="polite"></p>
+  </form>
+</main>
+<script type="module" src="/assets/admin.js?v={{v}}"></script>
+</body>
+</html>

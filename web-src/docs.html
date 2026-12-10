@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#head title="Docs: how Canarium works" desc="Canaries, NUMS points, cover pricing, lifeboat keys, the fork and the contracts, written out." page="docs"-->
+</head>
+<body data-page="docs">
+<!--#nav-->
+<main id="main">
+  <section class="wrap page-top has-art">
+    <img class="page-art" src="/img/lifeboat.webp" width="760" height="760" alt="" aria-hidden="true">
+    <h1>Docs</h1>
+    <p>Everything the contracts do, in plain words, with the exact formulas. First command to try: <code class="mono">node scripts/nums.mjs --check</code></p>
+  </section>
+  <div class="wrap doc">
+    <nav class="doc-toc" aria-label="On this page">
+      <a href="#overview">Overview</a><a href="#canary">Canaries</a><a href="#nums">NUMS points</a><a href="#cover">Cover</a><a href="#lifeboat">Lifeboat</a><a href="#fork">Run the fork</a><a href="#contracts">Contracts</a><a href="#limits">Limits</a>
+    </nav>
+    <div class="doc-body">
+      <section id="overview">
+        <h2>Overview</h2>
+        <p>Canarium has three parts. A <b>canary</b> per curve is a bounty that only a real break of that curve can claim. <b>Cover</b> is bought in USDG per curve and term; it pays the moment that curve's canary dies. A <b>lifeboat</b> is a balance that only a hash-based one-time signature can move, so payouts land where a broken curve cannot reach.</p>
+        <p>There is no owner, admin, oracle, pause or upgrade in any contract. A canary's death is a transaction anyone can check.</p>
+      </section>
+      <section id="canary">
+        <h2>Canaries</h2>
+        <p>Each canary holds ETH. <code>topUp()</code> or a plain transfer adds to it. Nothing takes it out except a valid claim, which pays the whole balance to an address or straight into a lifeboat and sets <code>diedAt</code>. Event: <code>CanaryDied(curve, claimer, blockNumber, bounty, payTo, lifeboatId)</code>.</p>
+        <figure class="doc-fig three" aria-hidden="true"><img src="/img/crop-secp256k1.webp" width="240" height="240" alt="" loading="lazy"><img src="/img/crop-bn254.webp" width="240" height="240" alt="" loading="lazy"><img src="/img/crop-p256.webp" width="240" height="240" alt="" loading="lazy"><figcaption class="mono"><span>secp256k1</span><span>BN254</span><span>P-256</span></figcaption></figure>
+        <h3>secp256k1</h3>
+        <p><code>claim(sig, payTo, lifeboatId)</code>: <code>ecrecover(keccak256("canarium-claim" ++ chainid ++ canary ++ msg.sender), sig)</code> must equal the NUMS address. The sender is inside the message, so a copied signature fails for anyone else.</p>
+        <h3>BN254</h3>
+        <p><code>commit(keccak256(abi.encode(k, you)))</code>, wait at least 60 seconds, then <code>reveal(k, payTo, lifeboatId)</code>. The contract checks <code>ecMul((1, 2), k)</code> with precompile 0x07 against the NUMS point. Anyone who learns k from your reveal has no commitment that is old enough.</p>
+        <h3>P-256</h3>
+        <p><code>claim(r, s, payTo, lifeboatId)</code>: the P-256 verify precompile at 0x100 must accept (r, s) over <code>sha256(claimDigest(msg.sender))</code> for the NUMS key. Robinhood Chain answers this precompile (probed at mainnet block 133,272,850: valid signature returns 1, a flipped one returns nothing), and the local fork runs with hardfork osaka, which has it too.</p>
+      </section>
+      <section id="nums">
+        <h2>NUMS points</h2>
+        <p>"Nothing up my sleeve": the point comes from a public seed, so nobody can have picked it with a known key.</p>
+<pre>for counter = 0, 1, 2, ...
+  x = keccak256(utf8(seed) ++ uint32be(counter)) mod p
+  if x^3 + a*x + b is a square mod p:
+    y = the even square root      (all three p are 3 mod 4: y = r^((p+1)/4))
+    stop
+
+seeds: "canarium/secp256k1/v1"  "canarium/bn254/v1"  "canarium/p256/v1"
+all three stop at counter 0</pre>
+        <p><code>scripts/nums.mjs</code> prints the points and checks <code>CanaryNums.sol</code>. <code>contracts/test/Nums.t.sol</code> recomputes every point on chain with the modexp precompile and compares it with the constants and with the script output.</p>
+      </section>
+      <section id="cover">
+        <h2>Cover</h2>
+        <p>One pool per canary, in USDG (6 decimals). Underwriters <code>deposit</code> and receive shares; premiums are added to the pool, so they are earned pro-rata. Each deposit is locked 30 days, then only free capacity can leave.</p>
+<pre>u        = min(1, (reserved + payout) / assets)      utilisation after your purchase
+rateBps  = 200 + 1800 * u^2                           2 % a year idle, 20 % a year full
+premium  = ceil(payout * rateBps * termDays / (10000 * 365))
+terms    = 30, 90 or 180 days; minimum payout 1 USDG
+
+example: pool 100,000, nothing reserved, 50,000 for 90 days
+         u = 0.5, rate = 650 bps, premium = 801.37 USDG</pre>
+        <p>A payout is reserved when you buy, so the pool always holds what it promised (<code>assets &gt;= reserved</code>, tested as an invariant). <code>claim(id)</code> works when the canary died inside your term; anyone may call it, and the money only goes into the cover's lifeboat. <code>expire(id)</code> frees the capacity after a term with no death.</p>
+        <p>Holder perk: holders get a discount on premiums, announced at launch. It is off until then and is not in the contract on the fork.</p>
+      </section>
+      <section id="lifeboat">
+        <h2>Lifeboat</h2>
+        <figure class="doc-fig wide" aria-hidden="true"><img src="/img/scan-panel.webp" width="640" height="800" alt="" loading="lazy"><figcaption class="mono">one-time keys, 67 hash chains each</figcaption></figure>
+        <p>A lifeboat is a Merkle root over 64 WOTS+ one-time public keys (keccak256, n = 32 bytes, w = 16, 67 chains). The verifier is ONCE's <code>WotsVerifier.sol</code>, unchanged; the tree here is height 6.</p>
+<pre>pubSeed  = keccak256("CANARIUM-PUB" ++ seed ++ uint64 chainId)
+keySeed  = keccak256("CANARIUM-KEY" ++ seed ++ uint64 chainId ++ uint32 leaf)
+sk[i]    = keccak256(keySeed ++ uint8 i)                   i = 0 .. 66
+
+release  digest = keccak256(abi.encode(keccak256("canarium-lifeboat-release-v1"),
+                    chainid, lifeboat, id, leaf, token, amount, to))
+evacuate digest = keccak256(abi.encode(keccak256("canarium-lifeboat-evacuate-v1"),
+                    chainid, lifeboat, id, leaf, keccak256(abi.encode(tokens)), to))</pre>
+        <p>Each leaf signs once (a bit per leaf in <code>usedMask</code>). Anyone may submit a signed release; the signature fixes token, amount and destination. The address that registered the lifeboat has no power over it. The 24 words are the BIP-39 encoding of the 32-byte seed.</p>
+      </section>
+      <section id="fork">
+        <h2>Run the fork</h2>
+<pre>npm install
+cd contracts &amp;&amp; forge test          # 62 tests
+node scripts/nums.mjs --check       # the three points
+npm run fork                        # anvil fork :8690 + read-only mainnet proxy :8691, deploys + fork run
+npm start                           # this site on :5460</pre>
+        <figure class="doc-fig"><div class="txstrip" data-txstrip role="img" aria-label="The fork-run transactions by gas, the simulated death in blue"></div><figcaption class="mono">the fork run: 33 txs by gas, death in blue, payouts white</figcaption></figure>
+        <p>The fork replays its journal after every re-fork, so addresses stay the same. The fork run is in <code>data/fork-run.json</code> and on the <a href="/status">status page</a>.</p>
+      </section>
+      <section id="contracts">
+        <h2>Contracts (fork)</h2>
+        <div class="tbl-wrap"><table class="tbl"><tbody data-docs-contracts><tr><td class="muted">loading from the fork</td></tr></tbody></table></div>
+      </section>
+      <section id="limits">
+        <h2>Limits</h2>
+        <ul>
+          <li>No external audit yet. The contracts are tested (62 forge tests, fuzz and invariant runs) but not audited.</li>
+          <li>A canary proves a break of its one point. Someone who can break a curve might stay quiet; a canary only speaks when the bounty is worth more than silence. A bigger bounty makes that more likely.</li>
+          <li>Cover pays only what the pool reserved. It does not pay for losses elsewhere, and it is not a promise of any amount beyond the payout you bought.</li>
+          <li>The fork uses the real USDG contract with fork-only balances. Mainnet numbers start at launch.</li>
+          <li>A lifeboat key has 64 signatures. When they run out, evacuate to a new lifeboat.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+<!--#foot-->
+<script type="module" src="/assets/docs.js?v={{v}}"></script>
+</body>
+</html>

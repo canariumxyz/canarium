@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#head title="Canarium: be out before the quantum rush" desc="Canaries for every curve, cover that pays the moment one dies, and a lifeboat key no quantum computer can forge." page="home"-->
+<link rel="preload" href="/img/canary-poster.webp" as="image" type="image/webp" fetchpriority="high">
+</head>
+<body data-page="home">
+<!--#nav-->
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-stage" data-stage aria-hidden="true">
+    <img class="hero-poster" src="/img/canary-poster.webp" width="760" height="760" alt="" fetchpriority="high">
+    <svg class="hero-hairlines" data-hairlines></svg>
+    <div class="numcol mono" data-numcol></div>
+  </div>
+  <button class="node n-lg" type="button" data-node="secp256k1" aria-label="secp256k1 canary"><i></i><span class="nl"><b>secp256k1</b> <span data-node-bounty="secp256k1">-</span><em data-node-id="secp256k1">000000</em></span></button>
+  <button class="node n-md" type="button" data-node="bn254" aria-label="BN254 canary"><i></i><span class="nl"><b>BN254</b> <span data-node-bounty="bn254">-</span><em data-node-id="bn254">000000</em></span></button>
+  <button class="node n-sm" type="button" data-node="p256" aria-label="P-256 canary"><i></i><span class="nl"><b>P-256</b> <span data-node-bounty="p256">-</span><em data-node-id="p256">000000</em></span></button>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-copy">
+        <p class="kicker">Quantum readiness</p>
+        <h1 id="hero-h">Be out before the quantum <span class="last">rush. <a class="round-arrow" href="#try" aria-label="Try it now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></h1>
+        <p class="hero-lede">Canarium puts a bounty on the math that guards your wallet. Only a real break can claim it.</p>
+        <div class="hero-ctas"><a class="pill pill-white pill-lg" href="#try">Try it now</a><a class="pill pill-lg" href="#story">How it works</a></div>
+      </div>
+      <div class="hero-mobile-stage" aria-hidden="true"><img class="hero-poster" src="/img/canary-poster.webp" width="760" height="760" alt=""><video class="hero-loop" data-loop muted loop playsinline preload="none" width="560" height="560"><source src="/img/canary-loop.mp4" type="video/mp4"><source src="/img/canary-loop.webm" type="video/webm"></video></div>
+      <div class="hero-cards">
+        <div class="glass stat">
+          <div>
+            <p class="stat-label">Live bounty</p>
+            <p class="stat-num"><span data-total-bounty>-</span><small>ETH</small></p>
+          </div>
+          <p class="stat-sub">3 canaries, fork<br><span class="mono" data-block>block -</span></p>
+        </div>
+        <div class="glass prod" data-prod>
+          <div class="prod-top"><span class="t">Alive for <span class="mono" data-prod-alive>-</span></span><a class="mono" href="/canaries" style="font-size:12.5px;color:var(--muted)">all 3</a></div>
+          <p class="prod-name"><span data-prod-name>secp256k1</span> canary</p>
+          <p class="alive" data-prod-used style="font-family:var(--display);font-size:14px">Bitcoin, Ethereum, Robinhood Chain accounts</p>
+          <div class="prod-bot">
+            <p class="price">cover from <span data-prod-quote>-</span> USDG<small>for 1,000 USDG, 90 days, fork</small></p>
+            <a class="pill pill-white" href="/cover">Get cover</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-claims">
+        <ul>
+          <li>Canaries on every curve</li>
+          <li>Cover that pays on proof</li>
+          <li>Lifeboat keys</li>
+        </ul>
+        <p>A bounty only a real break can claim. Math decides, not us.</p>
+      </div>
+      <div class="glass social-pill">
+        <span class="fork-tag"><span class="live-dot" style="display:inline-block"></span>fork live</span>
+        <span>
+          <a class="icon-btn" href="{{x_url}}" data-link-x rel="noopener" target="_blank" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.17h1.7L7.42 4.74H5.6l11.07 14.43Z"/></svg></a>
+          <a class="icon-btn" href="{{gh_url}}" data-link-gh rel="noopener" target="_blank" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+          <a class="icon-btn" href="/docs" aria-label="Docs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="hud" aria-label="Canary heartbeat">
+    <div class="hud-frame" aria-hidden="true"><canvas data-thumb width="88" height="88"></canvas><span>SCAN</span></div>
+    <div class="hud-main">
+      <div class="hud-top"><span>HEARTBEAT <b data-hud-alive>- / 3 alive</b></span><span>FORK BLOCK <b data-block-n>-</b></span></div>
+      <canvas data-wave width="640" height="60" aria-hidden="true"></canvas>
+      <div class="hud-base"><span data-hud-end="bn254">000000</span><span data-hud-end="secp256k1">000000</span><span class="hud-mid">alive, seconds</span><span data-hud-end="p256">000000</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story" aria-labelledby="story-h" data-story>
+  <h2 id="story-h" class="vh">How Canarium works, in five steps</h2>
+  <div class="story-stage" data-story-stage aria-hidden="true">
+    <div class="story-stills">
+      <img src="/img/story-1.webp" width="560" height="560" alt="" loading="lazy" data-still="0" class="on">
+      <img src="/img/story-2.webp" width="560" height="560" alt="" loading="lazy" data-still="1">
+      <img src="/img/story-3.webp" width="560" height="560" alt="" loading="lazy" data-still="2">
+      <img src="/img/story-4.webp" width="560" height="560" alt="" loading="lazy" data-still="3">
+      <img src="/img/story-5.webp" width="560" height="560" alt="" loading="lazy" data-still="4">
+    </div>
+    <div class="story-tags mono" data-story-tags><span data-tag="secp256k1">secp256k1</span><span data-tag="bn254">BN254</span><span data-tag="p256">P-256</span></div>
+  </div>
+  <div class="story-datebox" aria-hidden="true">
+    <ol class="story-dates mono" data-story-dates>
+      <li><b>13 Aug 2024</b> NIST publishes post-quantum standards</li>
+      <li><b>12 Nov 2024</b> NIST draft: ECDSA out by 2035</li>
+      <li><b>9 Dec 2024</b> Google shows the Willow chip</li>
+      <li><b>May 2025</b> RSA-2048 under a million qubits, estimate</li>
+      <li><b>Dec 2026</b> Labs report a crack, reported</li>
+      <li><b>Dec 2026</b> BN254 called unsafe, reported</li>
+    </ol>
+  </div>
+  <ol class="story-steps">
+    <li class="sstep" data-step="0">
+      <img class="sstep-img" src="/img/story-1.webp" width="560" height="560" alt="The canary scan, calm" loading="lazy">
+      <div class="sstep-copy">
+        <p class="sstep-n mono">01 Today</p>
+        <h3>Elliptic curves protect almost every wallet.</h3>
+        <p>Bitcoin, Ethereum and Robinhood Chain accounts sign with secp256k1. Passkeys use P-256. ZK provers use BN254.</p>
+      </div>
+      <p class="sstep-chip mono" data-chip="0"><span>3 curves</span><b data-chip-alive>- / 3 canaries alive</b><span data-chip-block>fork block -</span></p>
+    </li>
+    <li class="sstep" data-step="1">
+      <img class="sstep-img" src="/img/story-2.webp" width="560" height="560" alt="The canary scan breaking into tiles" loading="lazy">
+      <div class="sstep-copy">
+        <p class="sstep-n mono">02 The fear</p>
+        <h3>A quantum computer could crack them. Nobody can prove if or when.</h3>
+        <p>A NIST draft retires these signatures by 2035. Until a break is shown, every report is a rumour that moves prices.</p>
+      </div>
+      <p class="sstep-chip mono" data-chip="1"><span>successful canary claims</span><b data-chip-killed>0</b><span data-chip-attempts>attempts so far: -</span></p>
+    </li>
+    <li class="sstep" data-step="2">
+      <img class="sstep-img" src="/img/story-3.webp" width="560" height="560" alt="The canary scan with its three curves" loading="lazy">
+      <div class="sstep-copy">
+        <p class="sstep-n mono">03 The canary</p>
+        <h3>A bounty locked to a key nobody holds. Only a real break can claim it.</h3>
+        <p>Each key comes out of a public hash, so nobody chose it and nobody knows its secret. Try to claim one below.</p>
+      </div>
+      <p class="sstep-chip mono" data-chip="2"><span>live bounty, fork</span><b><span data-total-bounty>-</span> ETH</b><span>3 canaries, one per curve</span></p>
+    </li>
+    <li class="sstep" data-step="3">
+      <img class="sstep-img" src="/img/story-4.webp" width="560" height="560" alt="The canary scan falling apart" loading="lazy">
+      <div class="sstep-copy">
+        <p class="sstep-n mono">04 Proof</p>
+        <h3>It dies, and that is the proof. Cover pays automatically.</h3>
+        <p>A valid claim is on chain for anyone to check. Every cover on that curve becomes payable into its lifeboat.</p>
+      </div>
+      <p class="sstep-chip mono" data-chip="3"><span>fork run, simulated death</span><b><span data-chip-paid>0</span> USDG</b><span data-chip-paid-n>paid into lifeboats</span></p>
+    </li>
+    <li class="sstep" data-step="4">
+      <img class="sstep-img" src="/img/story-5.webp" width="560" height="560" alt="A glass lifeboat as a point scan" loading="lazy">
+      <div class="sstep-copy">
+        <p class="sstep-n mono">05 Lifeboat</p>
+        <h3>Your funds were already in a lifeboat: a hash key a quantum computer cannot forge.</h3>
+        <p>Only a one-time hash signature moves it. A broken curve has nothing to sign with. Make one below in a second.</p>
+      </div>
+      <p class="sstep-chip mono" data-chip="4"><span>lifeboats on the fork</span><b data-chip-boats>-</b><span>67 hash chains per key</span></p>
+    </li>
+  </ol>
+  <nav class="story-rail" aria-label="Story steps" data-story-rail>
+    <button type="button" data-go="0" aria-current="step">Today</button><button type="button" data-go="1">The fear</button><button type="button" data-go="2">The canary</button><button type="button" data-go="3">Proof</button><button type="button" data-go="4">Lifeboat</button>
+  </nav>
+</section>
+
+<section class="sec play" id="try" aria-labelledby="try-h" data-play>
+  <div class="wrap">
+    <div class="play-head">
+      <h2 id="try-h">Try it now. No wallet, no install.</h2>
+      <p>Each tab sends real transactions to the local fork through a demo account that only exists there. <span class="fork-tag">fork demo, no real funds</span></p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Playground">
+      <button type="button" role="tab" id="tab-kill" aria-controls="tp-kill" aria-selected="true">Try to kill the canary</button>
+      <button type="button" role="tab" id="tab-boat" aria-controls="tp-boat" aria-selected="false" tabindex="-1">Make your lifeboat</button>
+      <button type="button" role="tab" id="tab-cover" aria-controls="tp-cover" aria-selected="false" tabindex="-1">Get cover</button>
+    </div>
+
+    <div class="tp" role="tabpanel" id="tp-kill" aria-labelledby="tab-kill">
+      <div class="tp-side">
+        <h3>Sign as the canary.</h3>
+        <p>Your browser makes a random key and signs the canary's claim message with it. The server sends that claim to the real canary contract on the fork.</p>
+        <div class="seg" data-kill-curve role="group" aria-label="Canary"><button type="button" data-v="secp256k1" aria-pressed="true">secp256k1</button><button type="button" data-v="p256" aria-pressed="false">P-256</button></div>
+        <button class="pill pill-white pill-lg" type="button" data-kill>Sign as the canary</button>
+        <p class="tp-count mono" data-kill-count>attempts so far: - / canaries killed: -</p>
+      </div>
+      <div class="tp-out" aria-live="polite">
+        <ol class="tx-log" data-lenis-prevent data-kill-log><li class="idle">The steps and the real transaction show up here.</li></ol>
+      </div>
+    </div>
+
+    <div class="tp" role="tabpanel" id="tp-boat" aria-labelledby="tab-boat" hidden>
+      <div class="tp-side">
+        <h3>A key made of hashes.</h3>
+        <p>Your browser builds 64 one-time keys, 67 hash chains each, and sends only the root. Then you sign once to move the 1 USDG inside, and try the same key twice.</p>
+        <div class="tp-btns">
+          <button class="pill pill-white pill-lg" type="button" data-boat-make>Make my lifeboat</button>
+          <button class="pill pill-lg" type="button" data-boat-sign disabled>Sign once</button>
+          <button class="pill pill-lg" type="button" data-boat-again disabled>Sign again</button>
+        </div>
+      </div>
+      <div class="tp-out" aria-live="polite">
+        <canvas class="chains-live" data-boat-chains width="1072" height="240" aria-label="67 hash chains filling as the keys are built"></canvas>
+        <ol class="tx-log" data-lenis-prevent data-boat-log><li class="idle">Nothing leaves this tab but the root and your signatures.</li></ol>
+      </div>
+    </div>
+
+    <div class="tp" role="tabpanel" id="tp-cover" aria-labelledby="tab-cover" hidden>
+      <div class="tp-side">
+        <h3>Cover a curve.</h3>
+        <div class="field"><span class="lab">Curve</span><div class="seg" data-cv-curve role="group" aria-label="Curve"><button type="button" data-v="secp256k1" aria-pressed="true">secp256k1</button><button type="button" data-v="bn254" aria-pressed="false">BN254</button><button type="button" data-v="p256" aria-pressed="false">P-256</button></div></div>
+        <div class="field"><span class="lab">Term</span><div class="seg" data-cv-term role="group" aria-label="Term"><button type="button" data-v="0" aria-pressed="false">30 d</button><button type="button" data-v="1" aria-pressed="true">90 d</button><button type="button" data-v="2" aria-pressed="false">180 d</button></div></div>
+        <div class="field"><label for="cv-pay">Payout if the canary dies: <span class="mono" data-cv-pay-v>500</span> USDG</label><input id="cv-pay" type="range" min="100" max="2000" step="100" value="500" data-cv-pay></div>
+        <p class="cv-price"><span class="mono" data-cv-prem>-</span> <small>USDG premium, live from Cover.quote on the fork</small></p>
+        <div class="tp-btns">
+          <button class="pill pill-white pill-lg" type="button" data-cv-buy>Buy on the fork</button>
+          <button class="pill pill-signal pill-lg" type="button" data-cv-qday disabled>Simulate Q-Day</button>
+        </div>
+      </div>
+      <div class="tp-out" aria-live="polite">
+        <div class="receipt" data-cv-receipt hidden></div>
+        <ol class="tx-log" data-lenis-prevent data-cv-log><li class="idle">Cover pays into a lifeboat. If you have not made one, this tab makes one first.</li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="canaries" aria-labelledby="can-h">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <h2 id="can-h">Three curves. Three canaries.</h2>
+      <p>Each point below comes from a public seed string. Run the command and you get the same point: nobody chose it, so nobody knows its key.</p>
+    </div>
+    <div class="board" data-board></div>
+    <p class="fork-label" style="margin-top:14px">Read live from the fork at block <span data-block-n>-</span>. Bounties are fork balances until launch.</p>
+  </div>
+</section>
+
+<section class="sec" id="cover" aria-labelledby="cov-h">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <h2 id="cov-h">Cover is cheapest before the rush.</h2>
+      <p>Underwriters fill a pool per curve and earn every premium. The price rises with how much of the pool is already promised.</p>
+    </div>
+    <div class="cover-grid">
+      <figure class="cover-scan rise" aria-hidden="true">
+        <img data-cover-img src="/img/crop-secp256k1-lg.webp" width="560" height="560" alt="" loading="lazy">
+        <figcaption><span class="mono" data-cover-curve>secp256k1 canary</span><span class="mono" data-cover-util>-</span></figcaption>
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      </figure>
+      <div class="glass calc rise" data-calc>
+        <h3>Quote cover</h3>
+        <div class="field"><span class="lab">Curve</span><div class="seg" data-calc-curve role="group" aria-label="Curve"></div></div>
+        <div class="field"><span class="lab">Term</span><div class="seg" data-calc-term role="group" aria-label="Term"><button type="button" data-v="0" aria-pressed="false">30 d</button><button type="button" data-v="1" aria-pressed="true">90 d</button><button type="button" data-v="2" aria-pressed="false">180 d</button></div></div>
+        <div class="field"><label for="calc-pay">Payout if the canary dies: <span class="mono" data-calc-pay-v>1,000</span> USDG</label><input id="calc-pay" type="range" min="100" max="5000" step="100" value="1000" data-calc-pay></div>
+        <div class="quote-out">
+          <div class="kv"><span class="k">Premium</span><span class="v mono" data-calc-prem>-</span><span class="s">USDG, same formula as Cover.sol</span></div>
+          <div class="kv"><span class="k">Free in pool</span><span class="v mono" data-calc-free>-</span><span class="s">USDG on the fork</span></div>
+        </div>
+        <a class="pill pill-white pill-lg" href="/cover" style="width:fit-content">Buy on the fork</a>
+      </div>
+    </div>
+    <div class="chart-panel rise">
+      <figure class="chart-fig">
+        <svg viewBox="0 0 640 260" data-chart role="img" aria-label="Annual premium rate against pool utilisation"></svg>
+        <figcaption class="chart-legend"><span>rate = 2% + 18% x u&#178; a year</span><span>u = promised payouts / pool</span><span data-curve-note></span></figcaption>
+      </figure>
+      <div class="cap-rows" data-caps></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="rush" aria-labelledby="rush-h">
+  <div class="rush-band" aria-hidden="true"><img src="/img/scan-band-rush.webp" width="1400" height="300" alt="" loading="lazy"></div>
+  <div class="wrap rush">
+    <div class="rush-side rise">
+      <h2 id="rush-h" class="big">Q-Day is a rush. Be early.</h2>
+      <p class="muted">When a curve breaks, everyone heads for the same exit in the same hour. The dates below are why we built the exit now.</p>
+      <a class="pill pill-white pill-lg" href="/cover" style="width:fit-content">Get cover</a>
+    </div>
+    <ol class="rail" data-rail>
+      <li class="rise"><img class="th" src="/img/rush-0.webp" width="112" height="112" alt="" loading="lazy"><p class="d">13 Aug 2024</p><h3>NIST publishes the first post-quantum standards</h3><p>FIPS 203, 204 and 205: ML-KEM, ML-DSA and the hash-based SLH-DSA.</p><span class="src"><a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards" rel="noopener" target="_blank">nist.gov</a></span></li>
+      <li class="rise"><img class="th" src="/img/rush-1.webp" width="112" height="112" alt="" loading="lazy"><p class="d">12 Nov 2024</p><h3>NIST draft sets a clock on ECDSA</h3><p>NIST IR 8547 (draft): quantum-vulnerable signatures deprecated after 2030 and disallowed after 2035.</p><span class="src"><a href="https://csrc.nist.gov/pubs/ir/8547/ipd" rel="noopener" target="_blank">csrc.nist.gov</a></span></li>
+      <li class="rise"><img class="th" src="/img/rush-2.webp" width="112" height="112" alt="" loading="lazy"><p class="d">9 Dec 2024</p><h3>Google shows the Willow chip</h3><p>105 qubits, with error correction that improves as the chip grows.</p><span class="src"><a href="https://blog.google/technology/research/google-willow-quantum-chip/" rel="noopener" target="_blank">blog.google</a></span></li>
+      <li class="rise"><img class="th" src="/img/rush-3.webp" width="112" height="112" alt="" loading="lazy"><p class="d">May 2025</p><h3>RSA-2048 under a million noisy qubits</h3><p>Craig Gidney's estimate needs about 20 times fewer qubits than his 2019 one.</p><span class="src"><a href="https://arxiv.org/abs/2505.15917" rel="noopener" target="_blank">arxiv.org/abs/2505.15917</a></span></li>
+      <li class="rise now"><img class="th" src="/img/rush-4.webp" width="112" height="112" alt="" loading="lazy"><p class="d">Dec 2026, reported</p><h3>AI labs say they found a crack in elliptic curves</h3><p>Nobody has published a break. Bitcoin reportedly lost about $200B of value in a day on the scare.</p><span class="src" data-src-pending>source link pending</span></li>
+      <li class="rise now"><img class="th" src="/img/rush-5.webp" width="112" height="112" alt="" loading="lazy"><p class="d">Dec 2026, reported</p><h3>BN254 called unsafe, post-quantum devnets go up</h3><p>Ethereum Foundation researchers reportedly said BN254 should no longer be treated as secure, and Ethereum launched post-quantum devnets.</p><span class="src" data-src-pending>source link pending</span></li>
+      <li class="rise cta-li"><span class="th th-node" aria-hidden="true"><i></i></span><p class="d">Now</p><h3>Nobody can prove it either way. A canary can.</h3><p>Three canaries wait on the fork for a claim. The exit is open now. It will not be quiet later.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="proof" aria-labelledby="proof-h">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <h2 id="proof-h">Check it yourself.</h2>
+      <p>Four things you can run or read without trusting us.</p>
+    </div>
+    <div class="proof">
+      <div class="rise">
+        <h3>Reproduce the NUMS points</h3>
+        <div class="term-win"><div class="term-bar" aria-hidden="true"><span class="tb-dots"><i></i><i></i><i></i></span><span>canarium / scripts</span><span>exit 0</span></div>
+        <pre class="term" data-lenis-prevent><span class="muted">$</span> node scripts/nums.mjs --check
+secp256k1  seed "canarium/secp256k1/v1"  counter 0
+  address 0x775ee2ae48fad572ef693863d0e8ea49391561c1
+bn254      seed "canarium/bn254/v1"      counter 0
+p256       seed "canarium/p256/v1"       counter 0
+<span class="ok">CanaryNums.sol constants match the script output</span>
+<span class="muted">$</span> <span class="cursor" aria-hidden="true"></span></pre></div>
+        <a class="go" href="/docs#nums">How the points are made</a>
+      </div>
+      <div class="rise">
+        <h3>Read the tests</h3>
+        <p class="big mono">62 / 62</p>
+        <div class="testbar" data-testbar role="img" aria-label="62 of 62 forge tests pass, grouped by suite"></div>
+        <p>Forge tests pass: copied claims, BN254 commit-reveal, capacity, double claims, lifeboat bit flips, an invariant that the pool always holds what it promised.</p>
+        <a class="go" href="/security">Tests and threat model</a>
+      </div>
+      <div class="rise">
+        <h3>The fork run</h3>
+        <div class="txstrip" data-txstrip role="img" aria-label="The 33 fork-run transactions by gas, the simulated death in blue"></div>
+        <ul class="txlist" data-proof-run></ul>
+        <a class="go" href="/status">Every tx of the fork run</a>
+      </div>
+      <div class="rise">
+        <h3>The contracts</h3>
+        <svg class="cglyph" viewBox="-36 0 456 120" aria-hidden="true">
+          <g class="cg-lines"><path d="M70 22 C150 22 150 60 196 60"/><path d="M70 60 H196"/><path d="M70 98 C150 98 150 60 196 60"/><path d="M276 60 H330"/></g>
+          <g class="cg-can"><circle cx="58" cy="22" r="7"/><circle cx="58" cy="60" r="5.5"/><circle cx="58" cy="98" r="4"/></g>
+          <text x="40" y="26" text-anchor="end">secp256k1</text><text x="40" y="64" text-anchor="end">BN254</text><text x="40" y="102" text-anchor="end">P-256</text>
+          <rect class="cg-box" x="196" y="40" width="80" height="40" rx="6"/><text x="236" y="64" text-anchor="middle">Cover</text>
+          <g class="cg-boat"><rect class="cg-box" x="330" y="40" width="84" height="40" rx="6"/><text x="372" y="58" text-anchor="middle">Lifeboat</text><path d="M346 68 h52" class="cg-chain"/></g>
+          <text class="cg-k" x="120" y="12">claim = proof</text><text class="cg-k" x="303" y="32" text-anchor="middle">pays</text>
+        </svg>
+        <ul class="txlist" data-proof-contracts></ul>
+        <p>No owner, no admin key, no upgrade path, no oracle. No external audit yet.</p>
+        <a class="go" href="{{gh_url}}" data-link-gh rel="noopener" target="_blank">Source on GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="holders" aria-labelledby="hold-h">
+  <div class="wrap">
+    <div class="holders rise">
+      <span class="holders-strip" aria-hidden="true"></span>
+      <div>
+        <h2 id="hold-h" style="font-size:clamp(30px,3.2vw,46px);line-height:1.04">The bigger the bounty, the louder the alarm.</h2>
+        <p>From launch, tax buys the bounty bigger. Every top-up lands in a canary contract and can only leave through a valid claim. Until then the bounties are fork balances.</p>
+        <div class="flow"><span>$CANARIUM</span><span class="arr">&rarr;</span><span>canary bounty</span><span class="arr">&rarr;</span><span>claimed only on a break</span></div>
+      </div>
+      <div>
+        <h3>Holder perk</h3>
+        <p>Holders get a discount on cover premiums. The size is announced at launch.</p>
+        <span class="off" data-perk>off until launch</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="scan-band" aria-hidden="true">
+  <img src="/img/scan-band-faq.webp" width="1400" height="300" alt="" loading="lazy">
+  <div class="sb-hud mono"><span>SCAN, THREE CURVES</span><span class="sb-rule"></span><span>secp256k1 &middot; BN254 &middot; P-256</span><span class="sb-dot"></span></div>
+</div>
+
+<section class="sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head rise"><h2 id="faq-h">Straight answers.</h2></div>
+    <form class="ask-inline rise" data-ask-inline><label for="ask-inline-q">Ask your own question. Answers come only from our docs.</label><div class="ask-row"><input id="ask-inline-q" name="q" maxlength="600" autocomplete="off" placeholder="Is Bitcoin broken?"><button class="pill pill-white" type="submit">Ask Canarium</button></div></form>
+    <div class="faq">
+      <div class="rise"><h3>Is a curve broken right now?</h3><p>Nobody has shown it. All three canaries are alive, which is the on-chain answer. If one dies, the claim transaction is the proof anyone can check.</p></div>
+      <div class="rise"><h3>Who decides that a canary died?</h3><p>The contract. A claim either verifies against the canary's public key or it reverts. There is no oracle, no vote and no admin who can mark a canary dead.</p></div>
+      <div class="rise"><h3>What if nobody ever claims?</h3><p>Then the bounty stays where it is and covers expire at the end of their term. Underwriters keep the premiums. That is the good outcome.</p></div>
+      <div class="rise"><h3>What if the pool is short?</h3><p>It cannot be by design: a cover's payout is reserved when you buy it and underwriters can only withdraw what nobody was promised. The tests check this after every step.</p></div>
+      <div class="rise"><h3>Why a separate lifeboat key?</h3><p>If the curve breaks, your ECDSA key breaks with it. A payout sent to that key could be taken. A lifeboat only moves with a hash-based one-time signature.</p></div>
+      <div class="rise"><h3>Is this live on Robinhood Chain?</h3><p>Not yet. Everything on this site runs on a local fork of Robinhood Chain with the real USDG token contract. Addresses and the launch go up on X.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="close-h">
+  <div class="glowline" aria-hidden="true"></div>
+  <img class="closing-art" src="/img/canary-still.webp" width="760" height="760" alt="" loading="lazy" aria-hidden="true">
+  <div class="wrap">
+    <h2 id="close-h" class="rise">The exit is<br>open now.</h2>
+    <p class="rise">It will not be quiet later.</p>
+    <div class="btns rise"><a class="pill pill-white pill-lg" href="/cover">Get cover</a><a class="pill pill-lg" href="/lifeboat">Make a lifeboat</a></div>
+  </div>
+</section>
+</main>
+<!--#foot-->
+<script type="module" src="/assets/home.js?v={{v}}"></script>
+</body>
+</html>

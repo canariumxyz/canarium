@@ -1,0 +1,130 @@
+PASS / @1440 loads  status 200
+PASS / @1440 no JS errors
+PASS / @1440 no horizontal scroll  overflow 0px
+PASS /app @1440 loads  status 200
+PASS /app @1440 no JS errors
+PASS /app @1440 no horizontal scroll  overflow 0px
+PASS /cover @1440 loads  status 200
+PASS /cover @1440 no JS errors
+PASS /cover @1440 no horizontal scroll  overflow 0px
+PASS /lifeboat @1440 loads  status 200
+PASS /lifeboat @1440 no JS errors
+PASS /lifeboat @1440 no horizontal scroll  overflow 0px
+PASS /canaries @1440 loads  status 200
+PASS /canaries @1440 no JS errors
+PASS /canaries @1440 no horizontal scroll  overflow 0px
+PASS /docs @1440 loads  status 200
+PASS /docs @1440 no JS errors
+PASS /docs @1440 no horizontal scroll  overflow 0px
+PASS /security @1440 loads  status 200
+PASS /security @1440 no JS errors
+PASS /security @1440 no horizontal scroll  overflow 0px
+PASS /status @1440 loads  status 200
+PASS /status @1440 no JS errors
+PASS /status @1440 no horizontal scroll  overflow 0px
+PASS / @390 loads  status 200
+PASS / @390 no JS errors
+PASS / @390 no horizontal scroll  overflow 0px
+PASS /app @390 loads  status 200
+PASS /app @390 no JS errors
+PASS /app @390 no horizontal scroll  overflow 0px
+PASS /cover @390 loads  status 200
+PASS /cover @390 no JS errors
+PASS /cover @390 no horizontal scroll  overflow 0px
+PASS /lifeboat @390 loads  status 200
+PASS /lifeboat @390 no JS errors
+PASS /lifeboat @390 no horizontal scroll  overflow 0px
+PASS /canaries @390 loads  status 200
+PASS /canaries @390 no JS errors
+PASS /canaries @390 no horizontal scroll  overflow 0px
+PASS /docs @390 loads  status 200
+PASS /docs @390 no JS errors
+PASS /docs @390 no horizontal scroll  overflow 0px
+PASS /security @390 loads  status 200
+PASS /security @390 no JS errors
+PASS /security @390 no horizontal scroll  overflow 0px
+PASS /status @390 loads  status 200
+PASS /status @390 no JS errors
+PASS /status @390 no horizontal scroll  overflow 0px
+PASS link /  status 200
+PASS link /canaries  status 200
+PASS link /cover  status 200
+PASS link /lifeboat  status 200
+PASS link /docs  status 200
+PASS external https://x.com/canariumxyz
+PASS external https://github.com/canariumxyz/canarium
+PASS link /status#contracts  status 200
+PASS external https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards
+PASS external https://csrc.nist.gov/pubs/ir/8547/ipd
+PASS external https://blog.google/technology/research/google-willow-quantum-chip/
+PASS external https://arxiv.org/abs/2505.15917
+PASS link /docs#nums  status 200
+PASS link /security  status 200
+PASS link /status  status 200
+PASS link /app  status 200
+PASS link /app#main  status 200
+PASS link /app#buy  status 200
+PASS link /app#underwrite  status 200
+PASS link /app#lifeboat  status 200
+PASS link /app#release  status 200
+PASS link /cover#main  status 200
+PASS link /cover#buy  status 200
+PASS link /cover#underwrite  status 200
+PASS link /cover#lifeboat  status 200
+PASS link /cover#release  status 200
+PASS link /lifeboat#main  status 200
+PASS link /lifeboat#buy  status 200
+PASS link /lifeboat#underwrite  status 200
+PASS link /lifeboat#lifeboat  status 200
+PASS link /lifeboat#release  status 200
+PASS link /canaries#main  status 200
+PASS link /docs#main  status 200
+PASS link /docs#overview  status 200
+PASS link /docs#canary  status 200
+PASS link /docs#cover  status 200
+PASS link /docs#lifeboat  status 200
+PASS link /docs#fork  status 200
+PASS link /docs#contracts  status 200
+PASS link /docs#limits  status 200
+PASS link /security#main  status 200
+PASS link /status#main  status 200
+PASS home: hero CTAs Try it now -> #try, How it works -> #story  Try it now->#try How it works->#story
+PASS home: hero line says what it is (<= 18 words)  Canarium puts a bounty on the math that guards your wallet. Only a real break can claim it.
+PASS home: story is pinned on desktop
+PASS home: story step 1 reached (Today)  Elliptic curves protect almost every wallet.
+PASS home: story step 2 reached (The fear)  A quantum computer could crack them. Nobody can prove if or when.
+PASS home: story step 3 reached (The canary)  A bounty locked to a key nobody holds. Only a real break can claim it.
+PASS home: story step 4 reached (Proof)  It dies, and that is the proof. Cover pays automatically.
+PASS home: story step 5 reached (Lifeboat)  Your funds were already in a lifeboat: a hash key a quantum computer cannot forge.
+PASS home: story rail works from the keyboard
+PASS play a: signing as the canary is refused by the real contract (BadProof, tx + gas)  your key, not for the canary's. Nobody holds the canary's key, so only a break of the curve can make one that passes.tx 0x1ef61a91...1dc202 gas 27,792 / block 133,460,319
+PASS play a: counter from the server log  attempts so far: 5 / canaries killed: 0
+PASS play b: WOTS+ key built in the tab, registered + filled on the fork  lifeboat #13
+PASS play b: first one-time signature moves the USDG
+PASS play b: second use of the same key refused (LeafUsed)
+PASS play c: live price from Cover.quote  3.60
+PASS play c: cover bought on the fork, receipt card  Cover #12fork demo500 USDG if the secp256k1 canary diespremium3.60 USDGterm90 days, ends 2
+PASS play c: Simulate Q-Day pays into the lifeboat on a snapshot, live fork unchanged  Lifeboat #13: 0 -> 500 USDG on the copy.
+FAIL ask: returns an answer from the docs  Ask Canarium could not answer just now. The FAQ below has the basics.Is a curve broken right now?Nobody has shown it. All three canaries are
+PASS home: canaries board has 3 live rows
+PASS home: no JS errors after interactions
+FAIL ask: refuses price / investment questions  Ask Canarium is offline right now. Here are the straight answers from the FAQ instead.
+FAIL ask: says I don't know outside the docs  Ask Canarium is offline right now. Here are the straight answers from the FAQ instead.
+PASS app: fork faucet funds the browser wallet  0x4c74ace1DB8E3C5E251689e26186905C3Ac9c689 USDG 5,000.00
+PASS app: new lifeboat key shows 24 words  anchor expire oblige ...
+PASS app: lifeboat registered on the fork  Lifeboat #14 registered. Only the root went on chain.
+PASS app: cover bought on the fork  Cover #13 bought: 750.00 USDG of secp256k1 cover, premium 5.62 USDG. / tx 0x77daae0b47c4250ed94a9e53cb83f2b6fbf0936f40eb0d5760bddf5e064a4e75
+PASS app: the cover shows under Your covers  1
+PASS app: underwriter deposit on the fork  Deposited 1,200.00 USDG into the secp256k1 pool. Locked 30 days.
+PASS app: early withdraw is refused (Locked)  Refused by the contract: Locked. Deposits stay 30 days so buyers can count on the pool.
+PASS app: fill lifeboat with USDG  300.00 USDG is now in lifeboat #14. Your ECDSA key cannot take it back out.
+PASS app: release with a WOTS+ one-time signature  Released 120.00 USDG with one-time key 0 (signed in 12 ms, 67 hash chains + 6 path nodes). / tx 0xf15cbd84b23f5702cb76b296ea20a4ae478d427442a0378488e86370dd8edebf
+PASS app: replaying the used key is refused (LeafUsed)  Refused by the contract: LeafUsed. A one-time key never signs twice.
+PASS app: no JS errors during the flow
+PASS admin: noindex  noindex, nofollow
+PASS admin: wrong password refused
+PASS admin: CA saved without a password per change  0x1111111111111111111111111111111111111111
+PASS admin: CA chip reads the config live  0x1111...1111
+PASS admin: config change without session refused  status 401
+
+125 passed, 3 failed

@@ -1,0 +1,18 @@
+{
+  "canary.claim p256 (0x100)": 115951,
+  "canary.claim secp256k1 (into lifeboat)": 146444,
+  "canary.commit bn254": 50750,
+  "canary.reveal bn254 (ecMul)": 116171,
+  "canary.topUp": 36950,
+  "cover.buy": 256102,
+  "cover.claim (payout into lifeboat)": 160559,
+  "cover.deposit": 115870,
+  "cover.deposit (first)": 166795,
+  "cover.expire": 49064,
+  "cover.withdraw": 71564,
+  "lifeboat.deposit (USDG)": 93060,
+  "lifeboat.depositETH": 62108,
+  "lifeboat.evacuate (2 tokens)": 291676,
+  "lifeboat.register": 136217,
+  "lifeboat.release (WOTS+ verify)": 239683
+}

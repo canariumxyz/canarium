@@ -1,0 +1,647 @@
+{
+ "at": "2026-12-08T23:51:45.500Z",
+ "passed": 125,
+ "failed": 3,
+ "results": [
+  {
+   "name": "/ @1440 loads",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "/ @1440 no JS errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/ @1440 no horizontal scroll",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "/app @1440 loads",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "/app @1440 no JS errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/app @1440 no horizontal scroll",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "/cover @1440 loads",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "/cover @1440 no JS errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/cover @1440 no horizontal scroll",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "/lifeboat @1440 loads",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "/lifeboat @1440 no JS errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/lifeboat @1440 no horizontal scroll",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "/canaries @1440 loads",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "/canaries @1440 no JS errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/canaries @1440 no horizontal scroll",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "/docs @1440 loads",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "/docs @1440 no JS errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/docs @1440 no horizontal scroll",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "/security @1440 loads",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "/security @1440 no JS errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/security @1440 no horizontal scroll",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "/status @1440 loads",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "/status @1440 no JS errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/status @1440 no horizontal scroll",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "/ @390 loads",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "/ @390 no JS errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/ @390 no horizontal scroll",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "/app @390 loads",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "/app @390 no JS errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/app @390 no horizontal scroll",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "/cover @390 loads",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "/cover @390 no JS errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/cover @390 no horizontal scroll",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "/lifeboat @390 loads",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "/lifeboat @390 no JS errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/lifeboat @390 no horizontal scroll",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "/canaries @390 loads",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "/canaries @390 no JS errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/canaries @390 no horizontal scroll",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "/docs @390 loads",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "/docs @390 no JS errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/docs @390 no horizontal scroll",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "/security @390 loads",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "/security @390 no JS errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/security @390 no horizontal scroll",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "/status @390 loads",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "/status @390 no JS errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/status @390 no horizontal scroll",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "link /",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /canaries",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /cover",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /lifeboat",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /docs",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "external https://x.com/canariumxyz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "external https://github.com/canariumxyz/canarium",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "link /status#contracts",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "external https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "external https://csrc.nist.gov/pubs/ir/8547/ipd",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "external https://blog.google/technology/research/google-willow-quantum-chip/",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "external https://arxiv.org/abs/2505.15917",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "link /docs#nums",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /security",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /status",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /app",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /app#main",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /app#buy",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /app#underwrite",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /app#lifeboat",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /app#release",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /cover#main",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /cover#buy",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /cover#underwrite",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /cover#lifeboat",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /cover#release",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /lifeboat#main",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /lifeboat#buy",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /lifeboat#underwrite",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /lifeboat#lifeboat",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /lifeboat#release",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /canaries#main",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /docs#main",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /docs#overview",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /docs#canary",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /docs#cover",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /docs#lifeboat",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /docs#fork",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /docs#contracts",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /docs#limits",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /security#main",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "link /status#main",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "home: hero CTAs Try it now -> #try, How it works -> #story",
+   "ok": true,
+   "detail": "Try it now->#try How it works->#story"
+  },
+  {
+   "name": "home: hero line says what it is (<= 18 words)",
+   "ok": true,
+   "detail": "Canarium puts a bounty on the math that guards your wallet. Only a real break can claim it."
+  },
+  {
+   "name": "home: story is pinned on desktop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home: story step 1 reached (Today)",
+   "ok": true,
+   "detail": "Elliptic curves protect almost every wallet."
+  },
+  {
+   "name": "home: story step 2 reached (The fear)",
+   "ok": true,
+   "detail": "A quantum computer could crack them. Nobody can prove if or when."
+  },
+  {
+   "name": "home: story step 3 reached (The canary)",
+   "ok": true,
+   "detail": "A bounty locked to a key nobody holds. Only a real break can claim it."
+  },
+  {
+   "name": "home: story step 4 reached (Proof)",
+   "ok": true,
+   "detail": "It dies, and that is the proof. Cover pays automatically."
+  },
+  {
+   "name": "home: story step 5 reached (Lifeboat)",
+   "ok": true,
+   "detail": "Your funds were already in a lifeboat: a hash key a quantum computer cannot forge."
+  },
+  {
+   "name": "home: story rail works from the keyboard",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "play a: signing as the canary is refused by the real contract (BadProof, tx + gas)",
+   "ok": true,
+   "detail": "your key, not for the canary's. Nobody holds the canary's key, so only a break of the curve can make one that passes.tx 0x1ef61a91...1dc202 gas 27,792 / block 133,460,319"
+  },
+  {
+   "name": "play a: counter from the server log",
+   "ok": true,
+   "detail": "attempts so far: 5 / canaries killed: 0"
+  },
+  {
+   "name": "play b: WOTS+ key built in the tab, registered + filled on the fork",
+   "ok": true,
+   "detail": "lifeboat #13"
+  },
+  {
+   "name": "play b: first one-time signature moves the USDG",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "play b: second use of the same key refused (LeafUsed)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "play c: live price from Cover.quote",
+   "ok": true,
+   "detail": "3.60"
+  },
+  {
+   "name": "play c: cover bought on the fork, receipt card",
+   "ok": true,
+   "detail": "Cover #12fork demo500 USDG if the secp256k1 canary diespremium3.60 USDGterm90 days, ends 2"
+  },
+  {
+   "name": "play c: Simulate Q-Day pays into the lifeboat on a snapshot, live fork unchanged",
+   "ok": true,
+   "detail": "Lifeboat #13: 0 -> 500 USDG on the copy."
+  },
+  {
+   "name": "ask: returns an answer from the docs",
+   "ok": false,
+   "detail": "Ask Canarium could not answer just now. The FAQ below has the basics.Is a curve broken right now?Nobody has shown it. All three canaries are"
+  },
+  {
+   "name": "home: canaries board has 3 live rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home: no JS errors after interactions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ask: refuses price / investment questions",
+   "ok": false,
+   "detail": "Ask Canarium is offline right now. Here are the straight answers from the FAQ instead."
+  },
+  {
+   "name": "ask: says I don't know outside the docs",
+   "ok": false,
+   "detail": "Ask Canarium is offline right now. Here are the straight answers from the FAQ instead."
+  },
+  {
+   "name": "app: fork faucet funds the browser wallet",
+   "ok": true,
+   "detail": "0x4c74ace1DB8E3C5E251689e26186905C3Ac9c689 USDG 5,000.00"
+  },
+  {
+   "name": "app: new lifeboat key shows 24 words",
+   "ok": true,
+   "detail": "anchor expire oblige ..."
+  },
+  {
+   "name": "app: lifeboat registered on the fork",
+   "ok": true,
+   "detail": "Lifeboat #14 registered. Only the root went on chain."
+  },
+  {
+   "name": "app: cover bought on the fork",
+   "ok": true,
+   "detail": "Cover #13 bought: 750.00 USDG of secp256k1 cover, premium 5.62 USDG. / tx 0x77daae0b47c4250ed94a9e53cb83f2b6fbf0936f40eb0d5760bddf5e064a4e75"
+  },
+  {
+   "name": "app: the cover shows under Your covers",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "app: underwriter deposit on the fork",
+   "ok": true,
+   "detail": "Deposited 1,200.00 USDG into the secp256k1 pool. Locked 30 days."
+  },
+  {
+   "name": "app: early withdraw is refused (Locked)",
+   "ok": true,
+   "detail": "Refused by the contract: Locked. Deposits stay 30 days so buyers can count on the pool."
+  },
+  {
+   "name": "app: fill lifeboat with USDG",
+   "ok": true,
+   "detail": "300.00 USDG is now in lifeboat #14. Your ECDSA key cannot take it back out."
+  },
+  {
+   "name": "app: release with a WOTS+ one-time signature",
+   "ok": true,
+   "detail": "Released 120.00 USDG with one-time key 0 (signed in 12 ms, 67 hash chains + 6 path nodes). / tx 0xf15cbd84b23f5702cb76b296ea20a4ae478d427442a0378488e86370dd8edebf"
+  },
+  {
+   "name": "app: replaying the used key is refused (LeafUsed)",
+   "ok": true,
+   "detail": "Refused by the contract: LeafUsed. A one-time key never signs twice."
+  },
+  {
+   "name": "app: no JS errors during the flow",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "admin: noindex",
+   "ok": true,
+   "detail": "noindex, nofollow"
+  },
+  {
+   "name": "admin: wrong password refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "admin: CA saved without a password per change",
+   "ok": true,
+   "detail": "0x1111111111111111111111111111111111111111"
+  },
+  {
+   "name": "admin: CA chip reads the config live",
+   "ok": true,
+   "detail": "0x1111...1111"
+  },
+  {
+   "name": "admin: config change without session refused",
+   "ok": true,
+   "detail": "status 401"
+  }
+ ]
+}

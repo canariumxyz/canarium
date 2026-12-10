@@ -1,0 +1,7 @@
+node_modules/
+.env
+ADMIN-PASSWORD.txt
+data/journal.jsonl
+contracts/out/
+contracts/cache/
+*.log

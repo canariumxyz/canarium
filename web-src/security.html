@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#head title="Security: tests, threat model, limits, Canarium" desc="Every forge test, the threat model per contract, and what is not done yet. No external audit yet." page="security"-->
+</head>
+<body data-page="security">
+<!--#nav-->
+<main id="main">
+  <section class="wrap page-top has-art">
+    <img class="page-art" src="/img/canary-still.webp" width="760" height="760" alt="" aria-hidden="true">
+    <h1>Security</h1>
+    <p>What the contracts refuse, the tests that show it, and what is not done. <b>No external audit yet.</b></p>
+  </section>
+  <section class="wrap" style="padding-bottom:30px">
+    <div class="grid2">
+      <div class="panel">
+        <h2>What nobody can do</h2>
+        <ul style="margin:0;padding-left:18px;color:var(--ink2);display:grid;gap:6px">
+          <li>Take a bounty out of a canary without a valid claim. There is no withdraw and no owner.</li>
+          <li>Reuse someone else's claim: secp256k1 and P-256 claims sign the sender; BN254 needs a commitment made 60 s before.</li>
+          <li>Mark a canary dead. Only the claim check can.</li>
+          <li>Buy cover the pool cannot pay: payouts are reserved at purchase.</li>
+          <li>Withdraw underwriter money that is promised to a buyer, or any money in the first 30 days.</li>
+          <li>Move a lifeboat balance with an ECDSA key. Only a one-time WOTS+ signature over the exact token, amount and destination works, once per key.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>What is not done yet</h2>
+        <ul style="margin:0;padding-left:18px;color:var(--ink2);display:grid;gap:6px">
+          <li>No external audit. Tests and fuzzing are ours.</li>
+          <li>Not deployed to Robinhood Chain mainnet. Every number on this site comes from a local fork or is labelled demo.</li>
+          <li>Registering a lifeboat uses an ordinary transaction (ECDSA). After a break, an attacker can register their own boats but cannot touch yours.</li>
+          <li>The holder discount on premiums is not built into Cover yet; it is announced at launch.</li>
+          <li>Cover premiums assume USDG transfers the exact amount (it does; fee-on-transfer tokens are not supported).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="wrap" style="padding:40px var(--pad) 30px">
+    <h2 style="font-size:32px;margin-bottom:16px">Threat model</h2>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>Threat</th><th>Where</th><th>Answer</th><th>Evidence</th></tr>
+      <tr><td>Mempool copy of a canary claim</td><td>Canary.sol</td><td>Claim message includes msg.sender (secp256k1, P-256); BN254 commit-reveal with a 60 s delay</td><td class="mono">test_aSignatureCopiedByAnotherSenderIsRefused, test_bn254FrontRunnerWhoCopiesKFromTheRevealIsTooLate, test_p256CopiedSignatureIsRefused</td></tr>
+      <tr><td>Cross-chain or cross-canary replay</td><td>Canary.sol</td><td>chainid and canary address are signed</td><td class="mono">test_aSignatureForAnotherChainIsRefused, test_aSignatureForAnotherCanaryIsRefused</td></tr>
+      <tr><td>A chosen point with a known key</td><td>CanaryNums.sol</td><td>Points come from keccak256 of public seeds, recomputed on chain</td><td class="mono">Nums.t.sol (5 tests), scripts/nums.mjs --check</td></tr>
+      <tr><td>Pool short on a payout</td><td>Cover.sol</td><td>Capacity reserved at purchase; withdrawals only from free capacity</td><td class="mono">invariant_poolAssetsCoverReservedPayouts, test_poolCanNeverBeShortByDesign</td></tr>
+      <tr><td>Double payout</td><td>Cover.sol</td><td>Policy state moves Active to Paid once</td><td class="mono">test_doubleClaimIsRefused</td></tr>
+      <tr><td>Claimable cover expired away</td><td>Cover.sol</td><td>expire() refuses while claimable</td><td class="mono">test_aClaimableCoverCannotBeExpiredAway</td></tr>
+      <tr><td>Redirected lifeboat payout</td><td>Lifeboat.sol</td><td>Signature binds token, amount, destination, boat, chain</td><td class="mono">test_signatureBindsDestinationAmountTokenAndBoat, testFuzz_flipAnyBitOfTheDestinationIsRejected</td></tr>
+      <tr><td>One-time key used twice</td><td>Lifeboat.sol</td><td>usedMask bit per leaf</td><td class="mono">test_aKeyCannotSignTwice</td></tr>
+      <tr><td>Forged WOTS+ signature</td><td>WotsVerifier.sol</td><td>Checksum chains; any bit flip changes the root</td><td class="mono">test_checksumAttackFails, testFuzz_flipAnyBitOfTheSignatureIsRejected, testFuzz_flipAnyBitOfThePathIsRejected</td></tr>
+      <tr><td>Reentrancy on payouts</td><td>all</td><td>State written before transfers; nonReentrant locks</td><td class="mono">Canary._die, Cover.claim, Lifeboat.release (code review)</td></tr>
+    </table></div>
+  </section>
+  <div class="scan-band" aria-hidden="true">
+  <img src="/img/scan-band-rush.webp" width="1400" height="300" alt="" loading="lazy">
+  <div class="sb-hud mono"><span>TESTS 62 / 62</span><span class="sb-rule"></span><span>secp256k1 &middot; BN254 &middot; P-256</span><span class="sb-dot"></span></div>
+</div>
+  <section class="wrap" style="padding:40px var(--pad) 100px">
+    <h2 style="font-size:32px;margin-bottom:6px">Every test</h2>
+    <p class="muted" style="margin-bottom:16px" data-tests-sum>From docs/test-output-forge.txt.</p>
+    <div class="testbar testbar-lg" data-testbar role="img" aria-label="Every forge test as a cell, grouped by suite"></div>
+    <div class="tbl-wrap tbl-scroll" tabindex="0" aria-label="Every test, scrollable" data-lenis-prevent><table class="tbl"><tbody data-tests></tbody></table></div>
+  </section>
+</main>
+<!--#foot-->
+<script type="module" src="/assets/security.js?v={{v}}"></script>
+</body>
+</html>

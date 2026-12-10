@@ -1,0 +1,2 @@
+hero idle (30 fps cap): main thread busy 6.8 %, script 1.4 %, JS heap 4.8 MB
+scrolled away (canvas paused): main thread busy 4.0 %, script 0.4 %, JS heap 5.4 MB

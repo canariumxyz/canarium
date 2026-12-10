@@ -1,0 +1,21 @@
+{
+  "secp256k1": {
+    "seed": "canarium/secp256k1/v1",
+    "counter": 0,
+    "x": "0xaeb3ec2f759083ff53f08d1fd620b81fd09562f4ad0696ba9ab7767b77de405d",
+    "y": "0xf7d3bd44c608a248c551ac7f6a69713da4ddfd00ec8922637f323e46aeb648a8",
+    "address": "0x775ee2ae48fad572ef693863d0e8ea49391561c1"
+  },
+  "bn254": {
+    "seed": "canarium/bn254/v1",
+    "counter": 0,
+    "x": "0x13cfdede55d5652673966663b49225d264c51e8232c5bd4d38dfa123d22d86a1",
+    "y": "0x275896ef67aa1d13865509faa254dde6a994db5fa79df7234a5b582dbb2553fc"
+  },
+  "p256": {
+    "seed": "canarium/p256/v1",
+    "counter": 0,
+    "x": "0xce40573633f9d03178a5e188d1aa0b473799b46b73df9b2a60b177eb1bdde7cf",
+    "y": "0xb7c7e123ed8c75868b5bcf7dfff61d8a4ad3b3b289fe8dd8b9e4d54d981f7944"
+  }
+}

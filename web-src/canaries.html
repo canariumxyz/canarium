@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#head title="Canaries: one per curve, Canarium" desc="Three canaries on secp256k1, BN254 and P-256. Each is locked to a point nobody chose. Reproduce every point yourself." page="canaries"-->
+</head>
+<body data-page="canaries">
+<!--#nav-->
+<main id="main">
+  <section class="wrap page-top has-art">
+    <img class="page-art" src="/img/canary-still.webp" width="760" height="760" alt="" aria-hidden="true">
+    <h1>Canaries on every curve</h1>
+    <p>A canary is a bounty locked to a public point whose private key nobody holds. The point comes out of keccak256 and a public seed, so nobody chose it. The only way to claim the bounty is to solve the discrete log on that curve.</p>
+    <p class="banner-fork"><b>FORK</b> Bounties and ages below are read live from the local fork of Robinhood Chain. They move to mainnet at launch.</p>
+  </section>
+  <section class="wrap" style="padding-bottom:100px">
+    <div data-canaries style="min-height:1520px"></div>
+  </section>
+</main>
+<!--#foot-->
+<script type="module" src="/assets/canaries.js?v={{v}}"></script>
+</body>
+</html>

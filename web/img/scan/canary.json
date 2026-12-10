@@ -1,0 +1,1 @@
+{ "src": "art/src2/flux_02.png", "depth": 0.7, "box": [1.56, 2.06, 1.0], "heroDist": 1.5, "heroShift": [0.045, -0.03], "nodes": { "secp256k1": [327, 71], "bn254": [214, 302], "p256": [470, 262] }, "labelSide": { "secp256k1": ["left", 78], "bn254": ["left", 30], "p256": ["right", 14] } }

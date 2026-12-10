@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#head title="Status: fork health and the fork run, Canarium" desc="Fork health, every contract address, and every transaction of the fork run with gas." page="status"-->
+</head>
+<body data-page="status">
+<!--#nav-->
+<main id="main">
+  <section class="wrap page-top has-art">
+    <img class="page-art" src="/img/lifeboat.webp" width="760" height="760" alt="" aria-hidden="true">
+    <h1>Status</h1>
+    <p>The local fork of Robinhood Chain this site runs on, the contracts on it, and every transaction of the fork run.</p>
+  </section>
+  <section class="wrap" style="padding-bottom:30px">
+    <div class="grid2">
+      <div class="panel"><h2>Fork</h2><div class="status-line" style="display:grid;gap:6px" data-fork>loading</div></div>
+      <div class="panel" id="contracts" style="min-height:560px"><h2>Contracts</h2><div class="tbl-wrap"><table class="tbl"><tbody data-contracts></tbody></table></div></div>
+    </div>
+  </section>
+  <div class="scan-band" aria-hidden="true">
+  <img src="/img/scan-band-faq.webp" width="1400" height="300" alt="" loading="lazy">
+  <div class="sb-hud mono"><span>FORK RUN</span><span class="sb-rule"></span><span>secp256k1 &middot; BN254 &middot; P-256</span><span class="sb-dot"></span></div>
+</div>
+  <section class="wrap" style="padding:40px var(--pad) 100px" id="fork-run">
+    <h2 style="font-size:32px;margin-bottom:6px">Fork run (simulated death)</h2>
+    <p class="muted" style="margin-bottom:6px;min-height:3em" data-run-sum></p>
+    <p class="banner-fork" style="margin:12px 0 20px"><b>DEMO</b> The death is simulated with a separate DemoCanary whose private key is public. It never touches the live canaries, and their numbers on this site do not include it.</p>
+    <div class="txstrip txstrip-lg" data-txstrip role="img" aria-label="The fork-run transactions by gas, the simulated death in blue"></div>
+    <div class="tbl-wrap tbl-scroll" tabindex="0" aria-label="Fork-run transactions, scrollable" data-lenis-prevent><table class="tbl"><tbody data-steps></tbody></table></div>
+    <h3 style="font-size:22px;margin:30px 0 10px">Refused, as designed</h3>
+    <div class="tbl-wrap"><table class="tbl"><tbody data-refusals></tbody></table></div>
+  </section>
+</main>
+<!--#foot-->
+<script type="module" src="/assets/status.js?v={{v}}"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "network": "local anvil fork of Robinhood Chain mainnet (chain 4663)",
+  "chainId": 4663,
+  "rpc": "http://127.0.0.1:8690",
+  "deployer": "0x4e3ec07deb1305d53f26cf8beeb2ea3e2351d454",
+  "usdg": {
+    "address": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+    "note": "the real USDG token contract of Robinhood Chain, read on the fork; balances on the fork come from a fork-only faucet"
+  },
+  "p256Verifier": "0x0000000000000000000000000000000000000100",
+  "Lifeboat": {
+    "address": "0xfb4a839df81591cdcf303fe69f61bea9160b59cc",
+    "tx": "0x3053b2c4c46411cb95eb304f84536c75db4bb8570a061c6dc144a1d93e4bca59",
+    "block": 133279236,
+    "gasUsed": 1391065
+  },
+  "Cover": {
+    "address": "0x11b418649b559e470a51264ed606a86b08744338",
+    "tx": "0xc37a92a17dd0fc5988f0191abd1804fbe23c69950462a695919ead339315ca57",
+    "block": 133279240,
+    "gasUsed": 2147266
+  },
+  "canaries": {
+    "secp256k1": {
+      "address": "0xd743245c9c53506b9a49b8ed86c60c4c557672fa",
+      "tx": "0xb5f963e744e8a8bd5ebd223912b292a0e5783a1adda23b69becb003860600438",
+      "block": 133279237,
+      "gasUsed": 715050
+    },
+    "bn254": {
+      "address": "0x228eac1a5b25c61cf8984e4bbb7da8f05e2cf11c",
+      "tx": "0x9543a2cce3384f22c41ea4edfd0b67d862d6d5b4a2113d7fffe9f23d8f54e32d",
+      "block": 133279238,
+      "gasUsed": 834042
+    },
+    "p256": {
+      "address": "0xb81858cf664add395e50f33a2cc5d7e8d0c4b4ab",
+      "tx": "0xb695dbe7dd05a8ae2ed2bcf8aeb0be71f5ad3bf1ea234f5773274b5ad0c80168",
+      "block": 133279239,
+      "gasUsed": 739912
+    }
+  },
+  "pools": [
+    "secp256k1",
+    "bn254",
+    "p256"
+  ],
+  "deployedAt": 1796754686
+}

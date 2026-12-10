@@ -1,0 +1,37 @@
+{
+  "name": "canarium",
+  "version": "0.1.0",
+  "description": "Canarium ($CANARIUM): canaries for every curve, cover that pays on proof, lifeboat keys a quantum computer cannot forge. Contracts, fork run, website.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node serve.mjs",
+    "fork": "node scripts/fork.mjs",
+    "fork-run": "node scripts/fork-run.mjs",
+    "nums": "node scripts/nums.mjs",
+    "test": "node --test test/sdk.test.mjs",
+    "test:forge": "cd contracts && forge test",
+    "build": "node scripts/build-web.mjs",
+    "outsider": "node test/outsider.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@noble/curves": "^1.9.0",
+    "@noble/hashes": "^1.8.0",
+    "viem": "^2.58.8"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist-mono": "^5.2.0",
+    "@fontsource-variable/host-grotesk": "^5.2.0",
+    "esbuild": "^0.24.2",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "lighthouse": "^12.8.2",
+    "playwright-core": "1.49",
+    "three": "^0.170.0"
+  }
+}

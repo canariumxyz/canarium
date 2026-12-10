@@ -1,0 +1,18 @@
+PASS kill secp256k1 reverts BadProof  tx 0x5ec322d8c4e66fcb7f25b837b8de8b4a9d77afef4718e54e18940c4dbf22342c gas 27780 attempts 6
+PASS kill P-256 reverts BadProof  tx 0x705b32ebaf7414a1abae97fe7128a16df11d2d47ae0c8e057e95009b711cafc6 gas 31330
+PASS register + fill lifeboat  #15 reg gas 96246 fill gas 87200
+PASS evacuate with key 0  moved 1 USDG gas 253118
+PASS second use of key 0 refused  tx 0xfae1c0c382080b0c4b9908e2bc2a7175e484033f63c834b22c293a5fa400c89b error LeafUsed
+PASS buy cover  cover #14 premium 3.784932 (quoted 3.784932) gas 191892
+PASS Q-Day pays into the lifeboat on the snapshot  before 0 snapshot 500 after revert 0
+PASS revert restores the live fork  steps 8, live canaries 3/3
+PASS live block did not jump back  block 133460340 -> 133460340
+    Deploy a stand-in canary whose private key is public 0xd9aebedd4c 721655
+    Deploy a Cover pool over it 0x07a5668b57 2078540
+    Underwrite the pool with 3x your payout 0x88fb73790b 178411
+    Fund the stand-in canary with 0.1 ETH 0x46ad66b4b1 25110
+    Buy the same cover: 500 USDG, 90 days, into lifeboat #15 0x10554ac68b 243192
+    Q-Day: a valid claim. The stand-in canary dies 0x7402aa1dcf 106346
+    Anyone triggers the payout: Cover pays into your lifeboat 0x6e7bc03c12 145237
+    evm_revert: the throwaway copy is gone, the live fork is unchanged  
+{"attempts":7,"killed":0,"lifeboats":5,"evacuations":5,"reuseRefused":5,"covers":5,"qday":5,"demoAccount":"0x6bdcd9bfef004993d805ed380c5e3a9fd8b0d585"}

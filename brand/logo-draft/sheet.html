@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+body{margin:0;background:#050507;display:grid;grid-template-columns:repeat(4,300px);gap:20px;padding:20px;font:12px monospace;color:#8A8D99}
+.c{display:flex;flex-direction:column;align-items:center;gap:8px}
+svg{width:280px;height:280px;background:#050507;border:1px solid #1a1a22}
+.s svg{width:48px;height:48px}
+</style></head><body>
+<svg viewBox="0 0 100 100" style="position:absolute;width:0;height:0;border:0"><defs>
+  <path id="bird" d="M52 31 C52 20 70 17 75 28 L86 32 L75 36 C75 50 69 61 57 68 L22 88 L28 77 C22 72 24 61 32 54 C39 48 50 45 52 31 Z"/>
+  <clipPath id="bc"><use href="#bird"/></clipPath>
+  <pattern id="lines" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1.7" fill="#ECEDF2"/></pattern>
+  <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8A8D99"/></linearGradient>
+  <mask id="fm"><rect width="100" height="100" fill="url(#fade)"/></mask>
+</defs></svg>
+
+<div class="c"><svg viewBox="0 0 100 100" id="A">
+  <rect x="12" y="12" width="76" height="76" fill="none" stroke="#ECEDF2" stroke-width="0.6" opacity=".55"/>
+  <g clip-path="url(#bc)" mask="url(#fm)"><rect width="100" height="100" fill="url(#lines)"/></g>
+  <g clip-path="url(#bc)"><rect x="0" y="52" width="100" height="7" fill="#050507"/></g>
+  <g transform="translate(7 0)"><g clip-path="url(#bc)"><rect x="-7" y="52" width="100" height="7" fill="url(#lines)" transform="translate(0 0)"/></g></g>
+  <circle cx="66" cy="29" r="4.2" fill="#1F3BFF"/>
+</svg><div>A Â· scan bird in box, slice shifted</div></div>
+
+<div class="c"><svg viewBox="0 0 100 100" id="B">
+  <g clip-path="url(#bc)"><rect width="100" height="100" fill="url(#lines)"/></g>
+  <circle cx="66" cy="29" r="4.6" fill="#1F3BFF"/>
+</svg><div>B Â· scan bird, no box</div></div>
+
+<div class="c"><svg viewBox="0 0 100 100" id="C">
+  <circle cx="50" cy="50" r="40" fill="#ECEDF2"/>
+  <g transform="translate(0 2)"><use href="#bird" fill="#050507"/></g>
+  <path d="M36 62 C47 60 58 55 66 45" stroke="#ECEDF2" stroke-width="2.4" fill="none"/><circle cx="66" cy="31" r="4.2" fill="#1F3BFF"/>
+</svg><div>C Â· solid disc, bird cut-out</div></div>
+
+<div class="c"><svg viewBox="0 0 100 100" id="D">
+  <rect x="10" y="10" width="80" height="80" rx="2" fill="#ECEDF2"/>
+  <g clip-path="url(#bc)"><rect width="100" height="100" fill="#050507"/></g>
+  <circle cx="66" cy="29" r="4.2" fill="#1F3BFF"/>
+</svg><div>D Â· white tile, black bird</div></div>
+
+<div class="c s"><svg viewBox="0 0 100 100"><use href="#A"/></svg></div>
+</body></html>
